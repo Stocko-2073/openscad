@@ -4025,12 +4025,11 @@ void MainWindow::restoreWindowState()
     setGeometry(screen()->availableGeometry());
   }
 #endif
-  restoreState(windowState);
-
-  if (windowState.size() == 0) {
+  if (!restoreState(windowState)) {
     /*
-     * This triggers only in case the configuration file has no
-     * window state information (or no configuration file at all).
+     * This triggers when the configuration file has no window state
+     * information (or there is no configuration file at all), or when
+     * Qt rejects the saved state and every dock would be left showing.
      * When this happens, the editor would default to a very ugly
      * width due to the dock widget layout. This overwrites the
      * value reported via sizeHint() to a width a bit smaller than
@@ -4045,10 +4044,9 @@ void MainWindow::restoreWindowState()
     tabifyDockWidget(errorLogDock, fontListDock);
     tabifyDockWidget(fontListDock, colorListDock);
     tabifyDockWidget(colorListDock, animateDock);
-    parameterDock->hide();
-    viewportControlDock->hide();
-    consoleDock->show();
-    consoleDock->raise();
+    for (auto& [dock, name] : docks) {
+      dock->hide();
+    }
   } else {
 #ifdef Q_OS_WIN
     // Try moving the main window into the display range, this
