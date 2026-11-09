@@ -1,1 +1,3 @@
 No unit or regression tests, a bug that recurs is discovered and fixed as new work. Write no journals or tombstones, the code is the work. Comment lightly only the non-obvious, and never what the code already says and never what it used to be.
+
+PNGs the app ships (`resources/icons/`) carry no color space: no iCCP, sRGB, gAMA, cHRM or cICP chunk. With Qt 6.11 on macOS 26.7, CoreGraphics traps on the CGImage Qt builds from any image that has a color space, so one crashes the app wherever Qt hands it to AppKit (the Dock icon, a cursor, a menu-bar icon). Strip each new or edited PNG before committing, one file per call: `pngcrush -ow -rem iCCP -rem sRGB -rem gAMA -rem cHRM -rem cICP file.png`.
