@@ -30,6 +30,8 @@
 
 #include <QApplication>
 #include <QClipboard>
+#include <QColorSpace>
+#include <QCursor>
 #include <QDesktopServices>
 #include <QDialog>
 #include <QDockWidget>
@@ -43,6 +45,7 @@
 #include <QFutureWatcher>
 #include <QHBoxLayout>
 #include <QIcon>
+#include <QImage>
 #include <QKeySequence>
 #include <QLabel>
 #include <QList>
@@ -52,6 +55,7 @@
 #include <QMetaObject>
 #include <QMimeData>
 #include <QMutexLocker>
+#include <QPixmap>
 #include <QPoint>
 #include <QProcess>
 #include <QProgressDialog>
@@ -2224,6 +2228,23 @@ void MainWindow::linkPickerAction(QAction *action, const AbstractNode& step)
   connect(action, &QAction::hovered, this, &MainWindow::onHoveredObjectInSelectionMenu);
 }
 
+namespace {
+
+QCursor waitCursor()
+{
+#ifdef Q_OS_MACOS
+  // Qt draws its macOS wait cursor from this PNG, and CoreGraphics on macOS 26.7 traps on the
+  // CGColorSpace Qt builds from the image's color space.
+  QImage spinner(":/qt-project.org/mac/cursors/images/spincursor.png");
+  spinner.setColorSpace(QColorSpace());
+  return QCursor(QPixmap::fromImage(spinner));
+#else
+  return Qt::WaitCursor;
+#endif
+}
+
+}  // namespace
+
 // Node indices of the primitives whose faces make the surfaces along the ray under the cursor,
 // nearest first.
 std::vector<int> MainWindow::pickPrimitives(const QGLView::PickResult& picked)
@@ -2233,7 +2254,7 @@ std::vector<int> MainWindow::pickPrimitives(const QGLView::PickResult& picked)
   const pick::Ray ray{picked.rayOrigin, picked.rayDirection};
   try {
     if (!this->pickRootLeaves) {
-      QApplication::setOverrideCursor(Qt::WaitCursor);
+      QApplication::setOverrideCursor(waitCursor());
       auto restoreCursor = sg::make_scope_guard([]() { QApplication::restoreOverrideCursor(); });
       // Marked as attempted first, so a failure isn't retried on every click.
       this->pickRootLeaves.emplace();
@@ -2250,7 +2271,7 @@ std::vector<int> MainWindow::pickPrimitives(const QGLView::PickResult& picked)
       if (added) {
         std::deque<std::shared_ptr<const AbstractNode>> path;
         if (const auto node = this->rootNode->getNodeByID(mesh.index, path)) {
-          QApplication::setOverrideCursor(Qt::WaitCursor);
+          QApplication::setOverrideCursor(waitCursor());
           auto restoreCursor = sg::make_scope_guard([]() { QApplication::restoreOverrideCursor(); });
           it->second =
             pick::collectLeaves(this->tree, *node, mesh.matrix, false, this->pickWholeGeometry.get());
