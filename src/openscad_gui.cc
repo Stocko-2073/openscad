@@ -28,14 +28,17 @@
 
 #include <QtCore/qstringliteral.h>
 
+#include <QColorSpace>
 #include <QDialog>
 #include <QDir>
 #include <QFileInfo>
 #include <QFutureWatcher>
 #include <QGuiApplication>
 #include <QIcon>
+#include <QImage>
 #include <QObject>
 #include <QPalette>
+#include <QPixmap>
 #include <QSurfaceFormat>
 #include <QStringList>
 #include <QStyleHints>
@@ -213,7 +216,10 @@ int gui(std::vector<std::string>& inputFiles, const std::filesystem::path& origi
 #endif
 
 #ifdef Q_OS_MACOS
-  app.setWindowIcon(QIcon(":/icon-macos.png"));
+  // CoreGraphics on macOS 26.7 traps on the CGColorSpace Qt builds from an image's color space.
+  QImage icon(":/icon-macos.png");
+  icon.setColorSpace(QColorSpace());
+  app.setWindowIcon(QIcon(QPixmap::fromImage(icon)));
 #else
   app.setWindowIcon(QIcon(":/logo.png"));
 #endif
