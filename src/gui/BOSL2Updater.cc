@@ -27,7 +27,7 @@ using BOSL2Library::Version;
 namespace {
 
 constexpr const char *kLatestReleaseUrl =
-  "https://api.github.com/repos/BelfrySCAD/BOSL2/releases/latest";
+  "https://api.github.com/repos/Stocko-2073/BOSL2/releases/latest";
 // Of the staging and swap folders in the update root.
 constexpr const char *kScratchPrefix = ".BOSL2-";
 
