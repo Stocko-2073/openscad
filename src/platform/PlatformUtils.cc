@@ -10,6 +10,13 @@
 
 #include "utils/printutils.h"
 
+#ifdef __APPLE__
+#include <unistd.h>
+
+// Exported by libSystem without an SDK header; WebKit and Chromium ask it the same question.
+extern "C" int sandbox_check(pid_t pid, const char *operation, int type, ...);
+#endif
+
 #ifdef OPENSCAD_SUFFIX
 #define RESOURCE_FOLDER(path) path OPENSCAD_SUFFIX
 #else
@@ -115,26 +122,16 @@ bool PlatformUtils::createUserLibraryPath()
 
 std::string PlatformUtils::userPath(const std::string& name)
 {
-  fs::path path;
-  try {
-    std::string pathstr = PlatformUtils::documentsPath();
-    if (pathstr == "") return "";
-    path = fs::path(pathstr);
-    if (!fs::exists(path)) return "";
+  const std::string documents = PlatformUtils::documentsPath();
+  if (documents.empty()) return "";
+  fs::path path(documents);
+  std::error_code ec;
+  // A folder a sandbox won't let us check is kept, so reads from it report why they fail.
+  if (!fs::exists(path, ec) && !ec) return "";
 #ifndef __EMSCRIPTEN__
-    path = fs::canonical(path);
+  if (auto canonical = fs::canonical(path, ec); !ec) path = std::move(canonical);
 #endif
-    // LOG(message_group::NONE,,"path size %1$i",fs::stringy(path).size());
-    // LOG(message_group::NONE,,"lib path found: [%1$s]",path);
-    if (path.empty()) return "";
-    path /= OPENSCAD_FOLDER_NAME;
-    path /= name;
-    // LOG(message_group::NONE,,"Appended path %1$s",path);
-    // LOG(message_group::NONE,,"Exists: %1$i",fs::exists(path));
-  } catch (const fs::filesystem_error& ex) {
-    LOG(message_group::Error, "%1$s", ex.what());
-  }
-  return path.generic_string();
+  return (path / OPENSCAD_FOLDER_NAME / name).generic_string();
 }
 
 std::string PlatformUtils::userLibraryPath()
@@ -149,22 +146,7 @@ std::string PlatformUtils::userExamplesPath()
 
 std::string PlatformUtils::backupPath()
 {
-  fs::path path;
-  try {
-    std::string pathstr = PlatformUtils::documentsPath();
-    if (pathstr == "") return "";
-    path = fs::path(pathstr);
-    if (!fs::exists(path)) return "";
-#ifndef __EMSCRIPTEN__
-    path = fs::canonical(path);
-#endif
-    if (path.empty()) return "";
-    path /= OPENSCAD_FOLDER_NAME;
-    path /= "backups";
-  } catch (const fs::filesystem_error& ex) {
-    LOG(message_group::Error, "%1$s", ex.what());
-  }
-  return path.generic_string();
+  return userPath("backups");
 }
 
 bool PlatformUtils::createBackupPath()
@@ -182,6 +164,28 @@ bool PlatformUtils::createBackupPath()
     LOG(message_group::Error, "%1$s", ex.what());
   }
   return OK;
+}
+
+std::string PlatformUtils::describeAccessError(const std::error_code& error)
+{
+  const std::string reason = error.message() + ".";
+#ifdef __APPLE__
+  // Sandboxes and privacy protection refuse with EPERM; a file's own permissions give EACCES.
+  if (error != std::errc::operation_not_permitted) return reason;
+  if (sandbox_check(getpid(), nullptr, 0) == 1) {
+    return reason +
+           " OpenSCAD is running in a sandbox (an AI agent's, perhaps) that doesn't allow access to this "
+           "path: run OpenSCAD outside the sandbox, or add the path to what the sandbox allows.";
+  }
+  return reason +
+         " macOS privacy protection (TCC) refused access: allow OpenSCAD, or the terminal it was started "
+         "from, in System Settings > Privacy & Security > Files and Folders, or give it Full Disk Access.";
+#else
+  if (error != std::errc::operation_not_permitted && error != std::errc::permission_denied) return reason;
+  return reason +
+         " If OpenSCAD is running in a sandbox (an AI agent's, perhaps), it may not allow access to this "
+         "path.";
+#endif
 }
 
 // This is the built-in read-only resources path

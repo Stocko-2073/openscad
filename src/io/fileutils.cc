@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <filesystem>
 #include <string>
+#include <system_error>
 
 #include "utils/printutils.h"
 
@@ -24,7 +25,10 @@ std::string lookup_file(const std::string& filename, const std::string& path,
     fs::path absfile_fallback;
     if (!fallbackpath.empty()) absfile_fallback = fs::absolute(fs::path(fallbackpath) / filename);
 
-    if (!fs::exists(absfile) && fs::exists(absfile_fallback)) {
+    // Only a file that isn't there falls back, not one a sandbox won't let us check.
+    std::error_code ec;
+    const bool missing = fs::status(absfile, ec).type() == fs::file_type::not_found;
+    if (missing && fs::exists(absfile_fallback, ec)) {
       resultfile = absfile_fallback.string();
       LOG(message_group::Deprecated,
           "Imported file (%1$s) found in document root instead of relative to the importing module. "
@@ -51,11 +55,8 @@ fs::path fs_uncomplete(fs::path const& p, fs::path const& base)
 
 int64_t fs_timestamp(fs::path const& path)
 {
-  int64_t seconds = 0;
-  if (fs::exists(path)) {
-    const auto t = fs::last_write_time(path);
-    const auto duration = t.time_since_epoch();
-    seconds = std::chrono::duration_cast<std::chrono::seconds>(duration).count();
-  }
-  return seconds;
+  std::error_code ec;
+  const auto t = fs::last_write_time(path, ec);
+  if (ec) return 0;
+  return std::chrono::duration_cast<std::chrono::seconds>(t.time_since_epoch()).count();
 }

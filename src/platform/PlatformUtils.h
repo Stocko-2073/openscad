@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <filesystem>
 #include <string>
+#include <system_error>
 namespace fs = std::filesystem;
 
 static constexpr size_t STACK_BUFFER_SIZE = 128ul * 1024ul;
@@ -55,6 +56,12 @@ std::string userConfigPath();
 bool createUserLibraryPath();
 std::string backupPath();
 bool createBackupPath();
+
+/**
+ * Why a file couldn't be accessed, as a sentence for a message: the system's reason and, when a
+ * sandbox or macOS privacy protection refused it, which of them and what to do about it.
+ */
+std::string describeAccessError(const std::error_code& error);
 
 /**
  * Return a human readable text describing the operating system

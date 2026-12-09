@@ -38,10 +38,20 @@
 #include "parser.hxx"
 #include "core/SourceFile.h"
 #include "core/DatalessFiles.h"
+#include "platform/PlatformUtils.h"
 #include <assert.h>
 #include <boost/lexical_cast.hpp>
+#include <cerrno>
 #include <filesystem>
 namespace fs = std::filesystem;
+
+// Ends a warning about a file the lexer can't use: "." or, if a path couldn't be read, which and why.
+static std::string reason_suffix(const PathError& unreadable)
+{
+  if (!unreadable.error) return ".";
+  return ": " + unreadable.path.lexically_normal().generic_string() + ": " +
+         PlatformUtils::describeAccessError(unreadable.error);
+}
 
 #ifdef _MSC_VER
 #include <io.h>
@@ -161,9 +171,10 @@ use[ \t\r\n]*"<"        { BEGIN(cond_use); LOCATION_COUNT_LINES(parserlloc, yyte
 [^\t\r\n>]+             { filename = yytext; }
  ">"                    {
                             BEGIN(INITIAL);
-                            fs::path fullpath = find_valid_path(sourcefile()->parent_path(), fs::path(filename), &openfilenames);
+                            PathError unreadable;
+                            fs::path fullpath = find_valid_path(sourcefile()->parent_path(), fs::path(filename), &openfilenames, &unreadable);
                             if (fullpath.empty()) {
-                            LOG(message_group::Warning,LOCATION(parserlloc),"","Can't open library '%1$s'.",filename);
+                            LOG(message_group::Warning,LOCATION(parserlloc),"","Can't open library '%1$s'%2$s",filename,reason_suffix(unreadable));
                                 parserlval.text = strdup(filename.c_str());
                             } else {
                                 handle_dep(fullpath.generic_string());
@@ -371,13 +382,14 @@ bool lexer_is_main_file()
 void includefile(const Location& loc)
 {
   fs::path localpath = fs::path(filepath) / filename;
-  fs::path fullpath = find_valid_path(sourcefile()->parent_path(), localpath, &openfilenames);
+  PathError unreadable;
+  fs::path fullpath = find_valid_path(sourcefile()->parent_path(), localpath, &openfilenames, &unreadable);
   if (!fullpath.empty()) {
     rootfile->registerInclude(localpath.generic_string(), fullpath.generic_string(), lexer_is_main_file() ? loc : Location::NONE);
   }
   else {
     rootfile->registerInclude(localpath.generic_string(), localpath.generic_string(), Location::NONE);
-    LOG(message_group::Warning,LOCATION(parserlloc),"","Can't find include file '%1$s'.",localpath.generic_string());
+    LOG(message_group::Warning,LOCATION(parserlloc),"","Can't find include file '%1$s'%2$s",localpath.generic_string(),reason_suffix(unreadable));
     return;
   };
 
@@ -396,8 +408,9 @@ void includefile(const Location& loc)
 
   yyin = fopen(fullname.c_str(), "r");
   if (!yyin) {
-    LOG(message_group::Warning,LOCATION(parserlloc),"","Can't open include file '%1$s'.",localpath.generic_string());
+    const PathError failed{fullpath, std::error_code(errno, std::generic_category())};
     filename_stack.pop_back();
+    LOG(message_group::Warning,LOCATION(parserlloc),"","Can't open include file '%1$s'%2$s",localpath.generic_string(),reason_suffix(failed));
     return;
   }
 

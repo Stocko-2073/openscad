@@ -26,15 +26,25 @@ const std::vector<std::string>& get_library_path()
   return librarypath;
 }
 
+// Whether p is there and not a directory. An error checking it, such as a sandbox refusing, counts
+// as absent and goes to *unreadable, unless that already holds one.
+static bool is_file(const fs::path& p, PathError *unreadable)
+{
+  std::error_code ec;
+  const auto status = fs::status(p, ec);
+  if (!fs::status_known(status) && unreadable && !unreadable->error) *unreadable = {p, ec};
+  return fs::exists(status) && !fs::is_directory(status);
+}
+
 /*!
    Searces for the given file in library paths and returns the full path if found.
    Returns an empty path if file cannot be found or filename is a directory.
  */
-fs::path search_libs(const fs::path& localpath)
+fs::path search_libs(const fs::path& localpath, PathError *unreadable)
 {
   for (const auto& dir : librarypath) {
     fs::path usepath = fs::path(dir) / localpath;
-    if (fs::exists(usepath) && !fs::is_directory(usepath)) {
+    if (is_file(usepath, unreadable)) {
       return usepath.string();
     }
   }
@@ -44,7 +54,8 @@ fs::path search_libs(const fs::path& localpath)
 // files must be 'ordinary' - they must exist and be non-directories
 // FIXME: We cannot print any output here since these function is called periodically
 // from "Automatic reload and compile"
-static bool check_valid(const fs::path& p, const std::vector<std::string> *openfilenames)
+static bool check_valid(const fs::path& p, const std::vector<std::string> *openfilenames,
+                        PathError *unreadable)
 {
   if (p.empty()) {
     // LOG(message_group::Warning,,"File path is blank: %1$s",p);
@@ -54,14 +65,7 @@ static bool check_valid(const fs::path& p, const std::vector<std::string> *openf
     // LOG(message_group::Warning,,"No parent path: %1$s",p);
     return false;
   }
-  if (!fs::exists(p)) {
-    // LOG(message_group::Warning,,"File not found: %1$s",p);
-    return false;
-  }
-  if (fs::is_directory(p)) {
-    // LOG(message_group::Warning,,"%1$s invalid - points to a directory",p);
-    return false;
-  }
+  if (!is_file(p, unreadable)) return false;
   const std::string& fullname = p.generic_string();
   // Detect circular includes
   if (openfilenames) {
@@ -85,32 +89,35 @@ static bool check_valid(const fs::path& p, const std::vector<std::string> *openf
    valid files could be found.
  */
 inline fs::path find_valid_path_(const fs::path& sourcepath, const fs::path& localpath,
-                                 const std::vector<std::string> *openfilenames)
+                                 const std::vector<std::string> *openfilenames,
+                                 PathError *unreadable)
 {
   if (localpath.is_absolute()) {
-    if (check_valid(localpath, openfilenames)) {
+    if (check_valid(localpath, openfilenames, unreadable)) {
 #ifndef __EMSCRIPTEN__
-      return fs::canonical(localpath);
-#else
-      return localpath;
+      std::error_code ec;
+      auto canonical = fs::canonical(localpath, ec);
+      if (!ec) return canonical;
 #endif
+      return localpath;
     }
   } else {
     fs::path fpath = sourcepath / localpath;
 #ifndef __EMSCRIPTEN__
-    if (fs::exists(fpath)) fpath = fs::canonical(fpath);
+    std::error_code ec;
+    if (auto canonical = fs::canonical(fpath, ec); !ec) fpath = std::move(canonical);
 #endif
-    if (check_valid(fpath, openfilenames)) return fpath;
-    fpath = search_libs(localpath);
-    if (!fpath.empty() && check_valid(fpath, openfilenames)) return fpath;
+    if (check_valid(fpath, openfilenames, unreadable)) return fpath;
+    fpath = search_libs(localpath, unreadable);
+    if (!fpath.empty() && check_valid(fpath, openfilenames, unreadable)) return fpath;
   }
   return {};
 }
 
 fs::path find_valid_path(const fs::path& sourcepath, const fs::path& localpath,
-                         const std::vector<std::string> *openfilenames)
+                         const std::vector<std::string> *openfilenames, PathError *unreadable)
 {
-  return {find_valid_path_(sourcepath, localpath, openfilenames).generic_string()};
+  return {find_valid_path_(sourcepath, localpath, openfilenames, unreadable).generic_string()};
 }
 
 static bool path_contains_file(fs::path dir, fs::path file)

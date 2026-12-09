@@ -4,15 +4,18 @@
 
 #include <algorithm>
 #include <boost/format.hpp>
+#include <cerrno>
 #include <cstdio>
 #include <ctime>
 #include <fstream>
 #include <string>
+#include <system_error>
 
 #include "core/DatalessFiles.h"
 #include "core/SourceFile.h"
 #include "core/StatCache.h"
 #include "openscad.h"
+#include "platform/PlatformUtils.h"
 #include "utils/printutils.h"
 
 /*!
@@ -107,7 +110,8 @@ std::time_t SourceFileCache::process(const std::string& mainFile, const std::str
     {
       std::ifstream ifs(filename.c_str());
       if (!ifs.is_open()) {
-        LOG(message_group::Warning, "Can't open library file '%1$s'\n", filename);
+        LOG(message_group::Warning, "Can't open library file '%1$s': %2$s", filename,
+            PlatformUtils::describeAccessError(std::error_code(errno, std::generic_category())));
         return 0;
       }
       text = STR(ifs.rdbuf(), "\n\x03\n", commandline_commands);
