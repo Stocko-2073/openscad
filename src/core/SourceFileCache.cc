@@ -110,8 +110,9 @@ std::time_t SourceFileCache::process(const std::string& mainFile, const std::str
     {
       std::ifstream ifs(filename.c_str());
       if (!ifs.is_open()) {
+        const std::error_code error(errno, std::generic_category());
         LOG(message_group::Warning, "Can't open library file '%1$s': %2$s", filename,
-            PlatformUtils::describeAccessError(std::error_code(errno, std::generic_category())));
+            PlatformUtils::describeAccessError(error));
         return 0;
       }
       text = STR(ifs.rdbuf(), "\n\x03\n", commandline_commands);

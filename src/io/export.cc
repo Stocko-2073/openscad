@@ -28,6 +28,7 @@
 
 #include <algorithm>
 #include <cassert>
+#include <cerrno>
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
@@ -40,6 +41,7 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <system_error>
 #include <unordered_map>
 #include <vector>
 
@@ -54,6 +56,7 @@
 #include "geometry/linalg.h"
 #include "glview/Camera.h"
 #include "glview/ColorMap.h"
+#include "platform/PlatformUtils.h"
 #include "utils/printutils.h"
 
 #define QUOTE(x__) #x__
@@ -240,7 +243,9 @@ bool exportFileByName(const std::shared_ptr<const Geometry>& root_geom, const st
   const std::filesystem::path path(filename);
   std::ofstream fstream(path, mode);
   if (!fstream.is_open()) {
-    LOG(_("Can't open file \"%1$s\" for export"), filename);
+    const std::error_code error(errno, std::generic_category());
+    LOG(std::string(_("Can't open file \"%1$s\" for export")) + ": %2$s", filename,
+        PlatformUtils::describeAccessError(error));
     return false;
   } else {
     bool onerror = false;

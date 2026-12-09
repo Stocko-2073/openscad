@@ -53,6 +53,7 @@
 #include <boost/program_options/variables_map.hpp>
 #include <boost/range/adaptor/transformed.hpp>
 #include <boost/range/iterator_range_core.hpp>
+#include <cerrno>
 #include <clocale>
 #include <cstddef>
 #include <cstdlib>
@@ -71,6 +72,7 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <system_error>
 #include <tuple>
 #include <unordered_map>
 #include <utility>
@@ -146,6 +148,10 @@ public:
   }
   Echostream(const std::string& filename) : fstream(std::filesystem::u8path(filename)), stream(fstream)
   {
+    if (!fstream.is_open()) {
+      error.assign(errno, std::generic_category());
+      return;
+    }
     set_output_handler(&Echostream::output, nullptr, this);
   }
   static void output(const Message& msgObj, void *userdata)
@@ -159,6 +165,9 @@ public:
   {
     if (fstream.is_open()) fstream.close();
   }
+
+  // Why the file couldn't be opened; messages then still go where they would without it.
+  std::error_code error;
 
 private:
   std::ofstream fstream;
@@ -221,12 +230,8 @@ bool checkAndExport(const std::shared_ptr<const Geometry>& root_geom, unsigned d
     return false;
   }
 
-  if (is_stdout) {
-    exportFileStdOut(root_geom, exportInfo);
-  } else {
-    exportFileByName(root_geom, filename, exportInfo);
-  }
-  return true;
+  if (is_stdout) return exportFileStdOut(root_geom, exportInfo);
+  return exportFileByName(root_geom, filename, exportInfo);
 }
 
 void help(const char *arg0, const po::options_description& desc, bool failure = false)
@@ -295,7 +300,8 @@ bool with_output(const bool is_stdout, const std::string& filename, const F& f,
   }
   std::ofstream fstream(std::filesystem::u8path(filename), mode);
   if (!fstream.is_open()) {
-    LOG("Can't open file \"%1$s\" for export", filename);
+    const std::error_code error(errno, std::generic_category());
+    LOG("Can't open file \"%1$s\" for export: %2$s", filename, PlatformUtils::describeAccessError(error));
     return false;
   } else {
     f(fstream);
@@ -619,6 +625,11 @@ int cmdline(const CommandLine& cmd)
   std::shared_ptr<Echostream> echostream;
   if (export_format == FileFormat::ECHO) {
     echostream.reset(cmd.is_stdout ? new Echostream(std::cout) : new Echostream(cmd.output_file));
+    if (echostream->error) {
+      LOG("Can't open file \"%1$s\" for export: %2$s", cmd.output_file,
+          PlatformUtils::describeAccessError(echostream->error));
+      return 1;
+    }
   }
 
   std::string text;
@@ -627,7 +638,8 @@ int cmdline(const CommandLine& cmd)
   } else {
     std::ifstream ifs(std::filesystem::u8path(cmd.filename));
     if (!ifs.is_open()) {
-      LOG("Can't open input file '%1$s'!\n", cmd.filename);
+      const std::error_code error(errno, std::generic_category());
+      LOG("Can't open input file '%1$s': %2$s", cmd.filename, PlatformUtils::describeAccessError(error));
       return 1;
     }
     handle_dep(cmd.filename);

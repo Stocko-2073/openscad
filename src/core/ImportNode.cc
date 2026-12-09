@@ -41,11 +41,14 @@
 #endif
 
 #include <boost/algorithm/string.hpp>
+#include <cerrno>
 #include <cmath>
 #include <filesystem>
+#include <fstream>
 #include <ios>
 #include <memory>
 #include <sstream>
+#include <system_error>
 #include <utility>
 
 #include "Feature.h"
@@ -58,6 +61,7 @@
 #include "handle_dep.h"
 #include "io/DxfData.h"
 #include "io/fileutils.h"
+#include "platform/PlatformUtils.h"
 #include "utils/printutils.h"
 namespace fs = std::filesystem;
 #include <boost/assign/std/vector.hpp>
@@ -202,6 +206,25 @@ std::unique_ptr<const Geometry> ImportNode::createGeometry() const
 {
   std::unique_ptr<Geometry> g;
   auto loc = this->modinst->location();
+
+  // Opened here first, for every format, because the importers can only say that it failed.
+  const std::string& filename = this->filename;
+  std::error_code unreadable;
+  if (this->type != ImportType::UNKNOWN) {
+    std::ifstream probe(fs::u8path(filename));
+    if (!probe.is_open()) unreadable.assign(errno, std::generic_category());
+  }
+  if (unreadable) {
+    LOG(message_group::Warning, "Can't open import file '%1$s', import() at line %2$d: %3$s", filename,
+        loc.firstLine(), PlatformUtils::describeAccessError(unreadable));
+    if (this->type == ImportType::SVG || this->type == ImportType::DXF) {
+      g = std::make_unique<Polygon2d>();
+    } else {
+      g = PolySet::createEmpty();
+    }
+    g->setConvexity(this->convexity);
+    return g;
+  }
 
   switch (this->type) {
   case ImportType::STL: {
