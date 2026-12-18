@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCAD 2020.02.17\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-09 09:41-0400\n"
+"POT-Creation-Date: 2026-12-17 12:25-0500\n"
 "PO-Revision-Date: 2020-05-28 14:42+0200\n"
 "Last-Translator: Michael Tsao <cwtsao@sce.pccu.edu.tw>\n"
 "Language-Team: Distance Learning Center at the Chinese Culture University "
@@ -568,7 +568,7 @@ msgstr "顯示"
 
 #: build/OpenSCADLibInternal_autogen/include/ui_ErrorLog.h:101
 #: build/OpenSCADLibInternal_autogen/include/ui_FontList.h:306
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1270
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1278
 msgid "All"
 msgstr "全部取代"
 
@@ -1189,733 +1189,741 @@ msgstr "OpenSCAD詳細的程式庫與建置資訊"
 msgid "&OK"
 msgstr "&OK"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:985
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:989
 #, fuzzy
 msgid "&New File"
 msgstr "檔案(&F)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:987
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:991
 msgid "Ctrl+N"
 msgstr "Ctrl+N"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:989
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:993
 msgid "New Window"
 msgstr "新視窗"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:990
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:994
 #, fuzzy
 msgid "&Open File"
 msgstr "檔案(&F)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:992
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:996
 msgid "Ctrl+O"
 msgstr "Ctrl+O"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:994
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:998
 msgid "Open in New Window"
 msgstr "在新視窗開啟"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:995
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:999
 msgid "&Save"
 msgstr "儲存(&S)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:997
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1001
 msgid "Ctrl+S"
 msgstr "Ctrl+S"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:999
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1003
 msgid "Save &As..."
 msgstr "另存為(&A)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1001
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1005
 msgid "Ctrl+Shift+S"
 msgstr "Ctrl+Shift+S"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1003
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1007
 msgid "Save a Copy"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1004
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1008
 #, fuzzy
 msgid "Save All"
 msgstr "全部儲存"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1005
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1009
 msgid "&Reload"
 msgstr "重新載入(&R)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1007
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1011
 msgid "Ctrl+R"
 msgstr "Ctrl+R"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1009
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1013
 msgid "&Quit"
 msgstr "結束(&Q)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1011
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1015
 msgid "Ctrl+Q"
 msgstr "Ctrl+Q"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1013
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1017
 msgid "&Undo"
 msgstr "還原(&U)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1015
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1019
 msgid "Ctrl+Z"
 msgstr "Ctrl+Z"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1017
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1021
 msgid "&Redo"
 msgstr "重做(&)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1019
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1023
 msgid "Ctrl+Shift+Z"
 msgstr "Ctrl+Shift+Z"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1022
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1026
 msgid "Ctrl+Y"
 msgstr "Ctrl+Y"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1024
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1028
 msgid "Cu&t"
 msgstr "剪下(&T)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1026
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1030
 msgid "Ctrl+X"
 msgstr "Ctrl+X"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1028
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1032
 msgid "&Copy"
 msgstr "複製(&C)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1030
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1034
 msgid "Ctrl+C"
 msgstr "Ctrl+C"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1032
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1036
 msgid "&Paste"
 msgstr "貼上(&P)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1034
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1038
 msgid "Ctrl+V"
 msgstr "Ctrl+V"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1036
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1040
 msgid "&Indent"
 msgstr "縮排(&I)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1038
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1042
 msgid "Ctrl+I"
 msgstr "Ctrl+I"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1040
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1044
 msgid "C&omment"
 msgstr "註解(&O)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1042
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1046
 msgid "Ctrl+D"
 msgstr "Ctrl+D"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1044
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1048
 msgid "Unco&mment"
 msgstr "取消註解(&M)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1046
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1050
 msgid "Ctrl+Shift+D"
 msgstr "Ctrl+Shift+D"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1048
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1052
 #, fuzzy
 msgid "Show Next Tab"
 msgstr "顯示下一個分頁"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1050
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1054
 #, fuzzy
 msgid "Ctrl+Tab"
 msgstr "Ctrl+T"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1052
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1056
 msgid "Show Previous Tab"
 msgstr "顯示上一個分頁"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1054
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1058
 #, fuzzy
 msgid "Ctrl+Shift+Tab"
 msgstr "Ctrl+Shift+S"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1056
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1060
 msgid "Copy viewport ima&ge"
 msgstr "複製視圖影像(&G)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1058
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1062
 msgid "Ctrl+Shift+C"
 msgstr "Ctrl+Shift+C"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1060
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1064
 msgid "Copy viewport transl&ation"
 msgstr "複製視圖平移(&A)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1062
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1066
 msgid "Ctrl+T"
 msgstr "Ctrl+T"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1064
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1068
 msgid "Cop&y viewport rotation"
 msgstr "複製視圖旋轉"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1065
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1069
 msgid "Copy vie&wport distance"
 msgstr "複製視圖距離"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1066
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1070
 #, fuzzy
 msgid "Copy vie&wport fov"
 msgstr "複製視圖影像(&G)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1067
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1071
 msgid "Increase Font &Size"
 msgstr "放大文字(&S)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1069
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1073
 msgid "Ctrl++"
 msgstr "Ctrl++"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1071
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1075
 msgid "Decrease Font Si&ze"
 msgstr "縮小文字"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1073
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1077
 msgid "Ctrl+-"
 msgstr "Ctrl+-"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1075
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1079
 msgid "&Reload and Render"
 msgstr "重新載入並渲染(&R)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1077
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1081
 msgid "F4"
 msgstr "F4"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1079
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1083
 msgid "R&ender"
 msgstr "渲染(&E)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1081
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1085
 msgid "F6"
 msgstr "F6"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1083
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1087
 msgid "&3D Print"
 msgstr "3D列印(&3)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1085
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1089
 msgid "F8"
 msgstr "F8"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1087
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1091
 msgid "Measure &Distance"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1089
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1093
 msgid "D"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1091
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1095
 msgid "Measure &Angle"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1093
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1097
 msgid "A"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1095
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1099
 msgid "&Check Validity"
 msgstr "檢查有效性(&C)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1096
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1100
 msgid "Display A&ST..."
 msgstr "顯示A&ST..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1097
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1101
 msgid "Display CSG &Tree..."
 msgstr "顯示CSG樹(&)..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1098
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1102
 #, fuzzy
 msgid "Export as &STL (binary)..."
 msgstr "匯出為&STL..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1099
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1103
 #, fuzzy
 msgid "Export as &STL (ascii)..."
 msgstr "匯出為&STL..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1100
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1104
 #, fuzzy
 msgid "Export as &OBJ..."
 msgstr "匯出為&OFF..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1101
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1105
 #, fuzzy
 msgid "Export as &POV..."
 msgstr "匯出為&OFF..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1102
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1106
 msgid "Export as &OFF..."
 msgstr "匯出為&OFF..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1103
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1107
 #, fuzzy
 msgid "Export as &WRL..."
 msgstr "匯出為&STL..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1104
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1108
 msgid "Show Edges"
 msgstr "顯示邊緣"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1106
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1110
 msgid "Ctrl+1"
 msgstr "Ctrl+1"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1108
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1112
 msgid "Interference Check"
 msgstr "干涉檢查"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1110
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1114
 msgid "Highlight overlapping parts (interference check)"
 msgstr "醒目顯示重疊部分（干涉檢查）"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1112
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1116
 msgid "Show Axes"
 msgstr "顯示座標軸"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1114
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1118
 msgid "Ctrl+2"
 msgstr "Ctrl+2"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1116
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1120
 msgid "Show Crosshairs"
 msgstr "顯示十字準線"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1118
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1122
 msgid "Ctrl+3"
 msgstr "Ctrl+3"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1120
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1124
 msgid "Show Scale Markers"
 msgstr "顯示刻度標記"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1121
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1125
 msgid "&Top"
 msgstr "上(&T)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1123
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1127
 msgid "Ctrl+4"
 msgstr "Ctrl+4"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1125
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1129
 msgid "&Bottom"
 msgstr "下(&B)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1127
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1131
 msgid "Ctrl+5"
 msgstr "Ctrl+5"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1129
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1133
 msgid "&Left"
 msgstr "左(&L)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1131
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1135
 msgid "Ctrl+6"
 msgstr "Ctrl+6"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1133
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1137
 msgid "&Right"
 msgstr "右(&R)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1135
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1139
 msgid "Ctrl+7"
 msgstr "Ctrl+7"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1137
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1141
 msgid "&Front"
 msgstr "前(&F)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1139
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1143
 msgid "Ctrl+8"
 msgstr "Ctrl+8"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1141
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1145
 msgid "Bac&k"
 msgstr "後(&K)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1143
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1147
 msgid "Ctrl+9"
 msgstr "Ctrl+9"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1145
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1149
 msgid "&Diagonal"
 msgstr "對角線(&D)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1147
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1151
 msgid "Ctrl+0"
 msgstr "Ctrl+0"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1149
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1153
 msgid "Ce&nter"
 msgstr "中心(&N)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1151
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1155
 #, fuzzy
 msgid "Ctrl+Shift+0"
 msgstr "Ctrl+Shift+S"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1153
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1157
 msgid "&Perspective"
 msgstr "透視(&P)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1154
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1158
 msgid "&Orthogonal"
 msgstr "正交(&O)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1155
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1159
 msgid "&About"
 msgstr "關於(&A)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1156
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1160
 msgid "&Documentation"
 msgstr "文件(&D)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1157
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1161
 #, fuzzy
 msgid "&Offline Documentation"
 msgstr "文件(&D)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1158
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1162
 #, fuzzy
 msgid "&Offline Cheat Sheet"
 msgstr "速查表"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1159
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1163
 msgid "Clear Recent"
 msgstr "清除紀錄"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1160
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1164
 msgid "Export as &DXF..."
 msgstr "匯出為&DXF..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1161
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1163
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1165
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1167
 msgid "Revoke Trusted Python Files"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1165
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1169
 msgid "&Close"
 msgstr "關閉(&C)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1167
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1171
 msgid "Ctrl+W"
 msgstr "Ctrl+W"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1169
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1173
 msgid "&Preferences"
 msgstr "偏好(&P)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1170
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1174
 msgid "&Find..."
 msgstr "尋找(&F)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1172
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1176
 msgid "Ctrl+F"
 msgstr "Ctrl+F"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1174
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1178
 msgid "Fin&d and Replace..."
 msgstr "尋找和取代...(&D)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1176
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1180
 msgid "Ctrl+Alt+F"
 msgstr "Ctrl+Alt+F"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1178
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1182
 msgid "Find Ne&xt"
 msgstr "找下一個(&X)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1180
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1184
 msgid "Ctrl+G"
 msgstr "Ctrl+G"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1182
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1186
 msgid "Find Pre&vious"
 msgstr "找上一個(&V)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1184
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1188
 msgid "Ctrl+Shift+G"
 msgstr "Ctrl+Shift+G"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1186
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1190
 msgid "Use Se&lection for Find"
 msgstr "以選取文字尋找(&L)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1188
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1192
 msgid "Ctrl+E"
 msgstr "Ctrl+E"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1190
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1194
 msgid "Jump to next error"
 msgstr "移至下一個錯誤"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1192
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1196
 #, fuzzy
 msgid "Ctrl+Alt+E"
 msgstr "Ctrl+Alt+F"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1194
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1198
 msgid "&Flush Caches"
 msgstr "刷新快取(&F)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1195
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1199
 msgid "&OpenSCAD Homepage"
 msgstr "OpenSCAD首頁(&O)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1196
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1200
 msgid "&Automatic Reload and Render"
 msgstr "自動重新載入並渲染(&A)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1197
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1201
 msgid "Export as &Image..."
 msgstr "匯出為圖檔...(&I)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1198
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1202
+msgid "Export as &HTML Viewer..."
+msgstr "匯出為HTML檢視器...(&H)"
+
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1204
+msgid "Export a page that shows the parts in 3D, to scale, in any browser"
+msgstr "匯出一個網頁，在任何瀏覽器中按比例以 3D 顯示各個零件"
+
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1206
 msgid "Export as &CSG..."
 msgstr "匯出為CSG...(&C)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1199
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1207
 msgid "&Library info"
 msgstr "程式庫資訊(&L)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1200
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1208
 msgid "Show &Library Folder..."
 msgstr "顯示程式庫目錄..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1201
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1209
 msgid "Reset View"
 msgstr "重置視圖"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1202
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1210
 msgid "Export as S&VG..."
 msgstr "匯出為S&VG..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1203
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1211
 msgid "Export as &AMF..."
 msgstr "匯出為&AMF..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1204
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1212
 msgid "Export as &3MF..."
 msgstr "匯出為&3MF..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1205
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1213
 msgid "Zoom In"
 msgstr "放大"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1207
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1215
 msgid "Ctrl+]"
 msgstr "Ctrl+]"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1209
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1217
 msgid "Zoom Out"
 msgstr "縮小"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1211
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1219
 msgid "Ctrl+["
 msgstr "Ctrl+["
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1213
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1221
 msgid "View All"
 msgstr "檢視全部"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1215
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1223
 msgid "Ctrl+Shift+V"
 msgstr "Ctrl+Shift+V"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1217
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1225
 msgid "Conv&ert Tabs to Spaces"
 msgstr "將Tab轉換為空格"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1218
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1226
 msgid "Toggle Bookmark"
 msgstr "切換書籤"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1220
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1228
 #, fuzzy
 msgid "Ctrl+F2"
 msgstr "Ctrl+F"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1222
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1230
 msgid "Jump to next bookmark"
 msgstr "移到下一個書籤"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1224
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1232
 #, fuzzy
 msgid "F2"
 msgstr "F12"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1226
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1234
 msgid "Jump to previous bookmark"
 msgstr "移到上一個書籤"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1228
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1236
 #, fuzzy
 msgid "Shift+F2"
 msgstr "Ctrl+Shift+S"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1230
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1238
 #, fuzzy
 msgid "Hide Editor toolbar"
 msgstr "隱藏編輯器工具列"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1231
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1239
 msgid "U&nindent"
 msgstr "減少縮排"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1233
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1241
 msgid "Ctrl+Shift+I"
 msgstr "Ctrl+Shift+I"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1235
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1243
 msgid "&Cheat Sheet"
 msgstr "速查表"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1236
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1244
 #, fuzzy
 msgid "Export as PDF..."
 msgstr "匯出為PDF..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1237
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1245
 #, fuzzy
 msgid "Hide 3D View toolbar"
 msgstr "隱藏3D檢視工具列"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1238
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1246
 #, fuzzy
 msgid "&Next Window\tCtrl+K"
 msgstr "新視窗"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1239
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1247
 #, fuzzy
 msgid "&Previous Window\tCtrl+H"
 msgstr "上一個(&V)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1240
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1248
 #, fuzzy
 msgid "Insert Template"
 msgstr "插入Tab"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1242
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1250
 msgid "Alt+Ins"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1244
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1252
 msgid "Fold/Unfoll All"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1245
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1253
 msgid "Jump To ..."
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1247
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1255
 #, fuzzy
 msgid "Ctrl+J"
 msgstr "Ctrl+N"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1249
-#: src/gui/MainWindow.cc:1266 src/gui/MainWindow.cc:1273
-#: src/gui/MainWindow.cc:1286 src/gui/MainWindow.cc:1291
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1257
+#: src/gui/MainWindow.cc:1272 src/gui/MainWindow.cc:1279
+#: src/gui/MainWindow.cc:1292 src/gui/MainWindow.cc:1297
 msgid "Create Virtual Environment"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1250
-#: src/gui/MainWindow.cc:1308
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1258
+#: src/gui/MainWindow.cc:1314
 msgid "Select Virtual Environment"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1251
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1259
 #: build/OpenSCADLibInternal_autogen/include/ui_OctoPrintApiKeyDialog.h:107
 msgid "Message"
 msgstr "訊息"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1254
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1262
 msgid "&File"
 msgstr "檔案(&F)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1255
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1263
 msgid "Recen&t Files"
 msgstr "最近檔案(&F)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1256
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1264
 msgid "&Examples"
 msgstr "範例(&F)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1257
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1265
 msgid "E&xport"
 msgstr "匯出(&E)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1258
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1266
 msgid "Python"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1259
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1267
 msgid "&Edit"
 msgstr "編輯(&E)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1260
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1268
 msgid "&Design"
 msgstr "設計(&D)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1261
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1269
 msgid "&View"
 msgstr "檢視(&V)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1262
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1270
 msgid "&Help"
 msgstr "說明(&H)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1263
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1271
 #, fuzzy
 msgid "&Window"
 msgstr "新視窗"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1264
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1272
 msgid "Find"
 msgstr "尋找"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1265
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1269
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1273
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1277
 msgid "Replace"
 msgstr "取代"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1267
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1275
 msgid "Search string"
 msgstr "搜尋字串"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1268
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1276
 msgid "Replacement string"
 msgstr "取代字串"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1271
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1279
 #, fuzzy
 msgid "Previous"
 msgstr "上一個(&V)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1272
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1280
 msgid "Next"
 msgstr "下一個"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1273
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1281
 msgid "Done"
 msgstr "完成"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1274
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1282
 msgid "Customizer Widget"
 msgstr "自訂小工具"
 
@@ -2838,9 +2846,9 @@ msgstr "「%1$s」不是使用者色彩方案。"
 msgid "Can't delete '%1$s': %2$s"
 msgstr "無法刪除「%1$s」：%2$s"
 
-#: src/gui/Animate.cc:302 src/gui/MainWindow.cc:2038 src/gui/MainWindow.cc:2075
-#: src/gui/MainWindow.cc:2079 src/gui/MainWindow.cc:2118
-#: src/gui/MainWindow.cc:2326
+#: src/gui/Animate.cc:302 src/gui/MainWindow.cc:2052 src/gui/MainWindow.cc:2089
+#: src/gui/MainWindow.cc:2093 src/gui/MainWindow.cc:2132
+#: src/gui/MainWindow.cc:2330
 msgid "Click to start measuring"
 msgstr "按一下以開始測量"
 
@@ -3012,45 +3020,45 @@ msgstr "QGAMEPAD驅動程式用於多平台手把支援。"
 msgid "Toggle Perspective"
 msgstr "切換視角"
 
-#: src/gui/MainWindow.cc:437
+#: src/gui/MainWindow.cc:445
 msgid "Show/Hide Console"
 msgstr "顯示/隱藏控制台"
 
-#: src/gui/MainWindow.cc:908
+#: src/gui/MainWindow.cc:916
 msgid "Compile error."
 msgstr "編譯錯誤."
 
-#: src/gui/MainWindow.cc:911
+#: src/gui/MainWindow.cc:919
 msgid "Error while compiling '%1'."
 msgstr "編譯 '%1' 時錯誤."
 
-#: src/gui/MainWindow.cc:916
+#: src/gui/MainWindow.cc:924
 msgid "Compilation generated %1 warning."
 msgid_plural "Compilation generated %1 warnings."
 msgstr[0] "編譯產生 %1 警告."
 
-#: src/gui/MainWindow.cc:929
+#: src/gui/MainWindow.cc:937
 #, fuzzy
 msgid ""
 " For details see the <a href=\"#errorlog\">error log</a> and <a "
 "href=\"#console\">console window</a>."
 msgstr "詳見<a href=\"#console\">控制台視窗</a>."
 
-#: src/gui/MainWindow.cc:1251
+#: src/gui/MainWindow.cc:1257
 msgid "Trusted Files"
 msgstr ""
 
-#: src/gui/MainWindow.cc:1648
+#: src/gui/MainWindow.cc:1654
 msgid ""
 "Python files can potentially contain harmful stuff.\n"
 "Do you trust this file ?\n"
 msgstr ""
 
-#: src/gui/MainWindow.cc:1756
+#: src/gui/MainWindow.cc:1762
 msgid "Application"
 msgstr "套用"
 
-#: src/gui/MainWindow.cc:1757
+#: src/gui/MainWindow.cc:1763
 msgid ""
 "The document has been modified.\n"
 "Do you really want to reload the file?"
@@ -3058,80 +3066,89 @@ msgstr ""
 "此文件已被變更.\n"
 "是否要重新載入檔案?"
 
-#: src/gui/MainWindow.cc:2040
+#: src/gui/MainWindow.cc:2054
 msgid "No top level geometry; render something to enable measurements"
 msgstr "沒有頂層幾何體；請先渲染以啟用測量"
 
-#: src/gui/MainWindow.cc:2080
+#: src/gui/MainWindow.cc:2094
 msgid "Click to cancel measurement"
 msgstr "按一下以取消測量"
 
-#: src/gui/MainWindow.cc:2245
-msgid "Also here: %1"
-msgstr "此處也有：%1"
-
-#: src/gui/MainWindow.cc:2641
+#: src/gui/MainWindow.cc:2645
 msgid "Export %1 File"
 msgstr "匯出 %1 檔案"
 
-#: src/gui/MainWindow.cc:2642
+#: src/gui/MainWindow.cc:2646
 msgid "%1 Files (*%2)"
 msgstr "%1 個檔案 (*%2)"
 
-#: src/gui/MainWindow.cc:2690
+#: src/gui/MainWindow.cc:2669
+msgid "Export HTML Viewer"
+msgstr "匯出HTML檢視器"
+
+#: src/gui/MainWindow.cc:2670
+msgid "HTML Files (*.html)"
+msgstr "HTML檔 (*.html)"
+
+#: src/gui/MainWindow.cc:2686 src/io/export.cc:248
+#, fuzzy, c-format
+msgid "Can't open file \"%1$s\" for export"
+msgstr "無法開啟檔案 \"%1$s\" 用以匯出"
+
+#: src/gui/MainWindow.cc:2737
 msgid "Export CSG File"
 msgstr "匯出CSG檔案"
 
-#: src/gui/MainWindow.cc:2691
+#: src/gui/MainWindow.cc:2738
 msgid "CSG Files (*.csg)"
 msgstr "CSG檔案 (*.csg)"
 
-#: src/gui/MainWindow.cc:2714
+#: src/gui/MainWindow.cc:2761
 msgid "Export Image"
 msgstr "匯出圖片"
 
-#: src/gui/MainWindow.cc:2714
+#: src/gui/MainWindow.cc:2761
 msgid "PNG Files (*.png)"
 msgstr "PNG檔 (*.png)"
 
-#: src/gui/MainWindow.cc:3141 src/gui/TabManager.cc:725
+#: src/gui/MainWindow.cc:3189 src/gui/TabManager.cc:725
 #: src/gui/TabManager.cc:776
 msgid "Untitled.scad"
 msgstr "無標題.SCAD"
 
-#: src/gui/MainWindow.cc:3740
+#: src/gui/MainWindow.cc:3798
 msgid "Render (F6) to enable measurements"
 msgstr "請先渲染 (F6) 以啟用測量"
 
-#: src/gui/MainWindow.cc:3779
+#: src/gui/MainWindow.cc:3837
 msgid "&Editor"
 msgstr "編輯器(&E)"
 
-#: src/gui/MainWindow.cc:3780
+#: src/gui/MainWindow.cc:3838
 msgid "&Console"
 msgstr "控制台(&C)"
 
-#: src/gui/MainWindow.cc:3781
+#: src/gui/MainWindow.cc:3839
 msgid "C&ustomizer"
 msgstr "自訂(&U)"
 
-#: src/gui/MainWindow.cc:3782
+#: src/gui/MainWindow.cc:3840
 msgid "Error-&Log"
 msgstr "錯誤日誌(&L)"
 
-#: src/gui/MainWindow.cc:3783
+#: src/gui/MainWindow.cc:3841
 msgid "&Animate"
 msgstr "動畫(&A)"
 
-#: src/gui/MainWindow.cc:3784
+#: src/gui/MainWindow.cc:3842
 msgid "&Font List"
 msgstr "字型清單(&F)"
 
-#: src/gui/MainWindow.cc:3785
+#: src/gui/MainWindow.cc:3843
 msgid "C&olor List"
 msgstr "顏色清單(&O)"
 
-#: src/gui/MainWindow.cc:3786
+#: src/gui/MainWindow.cc:3844
 msgid "&Viewport-Control"
 msgstr "視圖控制(&V)"
 
@@ -3313,12 +3330,7 @@ msgstr ""
 msgid "negative distances are not supported"
 msgstr ""
 
-#: src/io/export.cc:243
-#, fuzzy, c-format
-msgid "Can't open file \"%1$s\" for export"
-msgstr "無法開啟檔案 \"%1$s\" 用以匯出"
-
-#: src/io/export.cc:259
+#: src/io/export.cc:265
 #, fuzzy, c-format
 msgid "\"%1$s\" write error. (Disk full?)"
 msgstr "錯誤: \"%1$s\" 寫入錯誤. (磁碟滿載?)"
@@ -3394,6 +3406,9 @@ msgstr ""
 "出。以Autocad DXF檔案作為2D輪廓的資料交換格式。除了用於擠出的2D路徑外，還可以"
 "從DXF文件中讀取設計參數。除了DXF文件外OpenSCAD還可以讀取和創建STL和OFF文件格"
 "式的3D模型。"
+
+#~ msgid "Also here: %1"
+#~ msgstr "此處也有：%1"
 
 #~ msgid "OpenSCAD Font List"
 #~ msgstr "OpenSCAD 字型清單"

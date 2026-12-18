@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCAD 2020.02.01\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-09 09:41-0400\n"
+"POT-Creation-Date: 2026-12-17 12:25-0500\n"
 "PO-Revision-Date: 2020-04-20 17:00+0400\n"
 "Last-Translator: Sargis Malkonyan <melkonyansarg@gmail.com>\n"
 "Language-Team: Agarak Armath Engineering Laboratories\n"
@@ -566,7 +566,7 @@ msgstr "Ցույց տալ"
 
 #: build/OpenSCADLibInternal_autogen/include/ui_ErrorLog.h:101
 #: build/OpenSCADLibInternal_autogen/include/ui_FontList.h:306
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1270
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1278
 msgid "All"
 msgstr "Ամբողջը"
 
@@ -1186,735 +1186,743 @@ msgstr "OpenSCAD֊ի ամբողջական գրադարանները և կառու
 msgid "&OK"
 msgstr "&Հաստատել"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:985
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:989
 #, fuzzy
 msgid "&New File"
 msgstr "&Նիշք"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:987
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:991
 msgid "Ctrl+N"
 msgstr "Ctrl+N"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:989
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:993
 #, fuzzy
 msgid "New Window"
 msgstr "&Փնտրել նախորդը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:990
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:994
 #, fuzzy
 msgid "&Open File"
 msgstr "&Նիշք"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:992
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:996
 msgid "Ctrl+O"
 msgstr "Ctrl+O"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:994
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:998
 msgid "Open in New Window"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:995
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:999
 msgid "&Save"
 msgstr "&Պահել"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:997
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1001
 msgid "Ctrl+S"
 msgstr "Ctrl+S"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:999
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1003
 msgid "Save &As..."
 msgstr "Պահել &որպես..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1001
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1005
 msgid "Ctrl+Shift+S"
 msgstr "Ctrl+Shift+S"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1003
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1007
 msgid "Save a Copy"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1004
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1008
 #, fuzzy
 msgid "Save All"
 msgstr "Պահպանել որպես՝"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1005
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1009
 msgid "&Reload"
 msgstr "&Կրկին բեռնել"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1007
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1011
 msgid "Ctrl+R"
 msgstr "Ctrl+R"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1009
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1013
 msgid "&Quit"
 msgstr "&Փակել"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1011
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1015
 msgid "Ctrl+Q"
 msgstr "Ctrl+Q"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1013
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1017
 msgid "&Undo"
 msgstr "& Հետ գնալ"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1015
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1019
 msgid "Ctrl+Z"
 msgstr "Ctrl+Z"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1017
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1021
 msgid "&Redo"
 msgstr "&Առաջ գնալ"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1019
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1023
 msgid "Ctrl+Shift+Z"
 msgstr "Ctrl+Shift+Z"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1022
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1026
 msgid "Ctrl+Y"
 msgstr "Ctrl+Y"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1024
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1028
 msgid "Cu&t"
 msgstr "&Կտրել"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1026
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1030
 msgid "Ctrl+X"
 msgstr "Ctrl+X"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1028
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1032
 msgid "&Copy"
 msgstr "&Պատճենել"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1030
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1034
 msgid "Ctrl+C"
 msgstr "Ctrl+C"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1032
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1036
 msgid "&Paste"
 msgstr "&Տեղադրել"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1034
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1038
 msgid "Ctrl+V"
 msgstr "Ctrl+V"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1036
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1040
 msgid "&Indent"
 msgstr "&Դրոշմել"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1038
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1042
 msgid "Ctrl+I"
 msgstr "Ctrl+I"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1040
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1044
 msgid "C&omment"
 msgstr "&Մեկնաբանություն"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1042
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1046
 msgid "Ctrl+D"
 msgstr "Ctrl+D"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1044
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1048
 msgid "Unco&mment"
 msgstr "&Առանց մեկնաբանության"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1046
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1050
 msgid "Ctrl+Shift+D"
 msgstr "Ctrl+Shift+D"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1048
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1052
 #, fuzzy
 msgid "Show Next Tab"
 msgstr "Ցույց տալ բոլոր մասերը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1050
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1054
 #, fuzzy
 msgid "Ctrl+Tab"
 msgstr "Ctrl+T"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1052
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1056
 #, fuzzy
 msgid "Show Previous Tab"
 msgstr "Ցույց տալ բոլոր մասերը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1054
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1058
 #, fuzzy
 msgid "Ctrl+Shift+Tab"
 msgstr "Ctrl+Shift+C"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1056
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1060
 msgid "Copy viewport ima&ge"
 msgstr "Պատճենել &դիտման պատկերը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1058
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1062
 msgid "Ctrl+Shift+C"
 msgstr "Ctrl+Shift+C"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1060
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1064
 msgid "Copy viewport transl&ation"
 msgstr "Պատճենել &դիտման թարգմանություն"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1062
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1066
 msgid "Ctrl+T"
 msgstr "Ctrl+T"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1064
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1068
 msgid "Cop&y viewport rotation"
 msgstr "Պատճենել դիտման պտտումը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1065
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1069
 msgid "Copy vie&wport distance"
 msgstr "Պատճենել դիտման հեռավորությունը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1066
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1070
 #, fuzzy
 msgid "Copy vie&wport fov"
 msgstr "Պատճենել &դիտման պատկերը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1067
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1071
 msgid "Increase Font &Size"
 msgstr "Մեծացնել տառաչափը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1069
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1073
 msgid "Ctrl++"
 msgstr "Ctrl++"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1071
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1075
 msgid "Decrease Font Si&ze"
 msgstr "Փոքրացնել տառաչափը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1073
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1077
 msgid "Ctrl+-"
 msgstr "Ctrl+-"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1075
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1079
 msgid "&Reload and Render"
 msgstr "&Կրկին բեռնել և հրապարակել"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1077
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1081
 msgid "F4"
 msgstr "F4"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1079
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1083
 msgid "R&ender"
 msgstr "Հրապարակել"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1081
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1085
 msgid "F6"
 msgstr "F6"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1083
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1087
 msgid "&3D Print"
 msgstr "&3D տպագրություն"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1085
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1089
 msgid "F8"
 msgstr "F8"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1087
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1091
 msgid "Measure &Distance"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1089
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1093
 msgid "D"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1091
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1095
 msgid "Measure &Angle"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1093
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1097
 msgid "A"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1095
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1099
 msgid "&Check Validity"
 msgstr "&Ստուգել վավերականությունը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1096
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1100
 msgid "Display A&ST..."
 msgstr "Ցուցադրել A&ST..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1097
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1101
 msgid "Display CSG &Tree..."
 msgstr "Ցուցադրել CSG &Tree..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1098
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1102
 #, fuzzy
 msgid "Export as &STL (binary)..."
 msgstr "Արտահանել որպես &STL..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1099
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1103
 #, fuzzy
 msgid "Export as &STL (ascii)..."
 msgstr "Արտահանել որպես &STL..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1100
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1104
 #, fuzzy
 msgid "Export as &OBJ..."
 msgstr "Արտահանել որպես &OFF"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1101
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1105
 #, fuzzy
 msgid "Export as &POV..."
 msgstr "Արտահանել որպես &OFF"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1102
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1106
 msgid "Export as &OFF..."
 msgstr "Արտահանել որպես &OFF"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1103
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1107
 #, fuzzy
 msgid "Export as &WRL..."
 msgstr "Արտահանել որպես &STL..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1104
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1108
 msgid "Show Edges"
 msgstr "Ցուցադրել եզրերը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1106
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1110
 msgid "Ctrl+1"
 msgstr "Ctrl+1"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1108
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1112
 msgid "Interference Check"
 msgstr "Հատումների ստուգում"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1110
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1114
 msgid "Highlight overlapping parts (interference check)"
 msgstr "Ընդգծել հատվող մասերը (հատումների ստուգում)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1112
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1116
 msgid "Show Axes"
 msgstr "Ցուցադրել առանցքները"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1114
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1118
 msgid "Ctrl+2"
 msgstr "Ctrl+2"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1116
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1120
 msgid "Show Crosshairs"
 msgstr "Ցույց տալ հատման կետերը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1118
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1122
 msgid "Ctrl+3"
 msgstr "Ctrl+3"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1120
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1124
 msgid "Show Scale Markers"
 msgstr "Ցուցադրել մասշատբի նշումները"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1121
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1125
 msgid "&Top"
 msgstr "&Գագաթ"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1123
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1127
 msgid "Ctrl+4"
 msgstr "Ctrl+4"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1125
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1129
 msgid "&Bottom"
 msgstr "&Ներգևի մաս"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1127
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1131
 msgid "Ctrl+5"
 msgstr "Ctrl+5"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1129
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1133
 msgid "&Left"
 msgstr "&Ձախ"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1131
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1135
 msgid "Ctrl+6"
 msgstr "Ctrl+6"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1133
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1137
 msgid "&Right"
 msgstr "&Աջ"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1135
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1139
 msgid "Ctrl+7"
 msgstr "Ctrl+7"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1137
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1141
 msgid "&Front"
 msgstr "&Դիմաց"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1139
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1143
 msgid "Ctrl+8"
 msgstr "Ctrl+8"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1141
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1145
 msgid "Bac&k"
 msgstr "&Հետև"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1143
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1147
 msgid "Ctrl+9"
 msgstr "Ctrl+9"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1145
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1149
 msgid "&Diagonal"
 msgstr "&Անկյունագիծ"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1147
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1151
 msgid "Ctrl+0"
 msgstr "Ctrl+0"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1149
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1153
 msgid "Ce&nter"
 msgstr "&Կենտրոն"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1151
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1155
 #, fuzzy
 msgid "Ctrl+Shift+0"
 msgstr "Ctrl+Shift+S"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1153
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1157
 msgid "&Perspective"
 msgstr "&Տեսարան"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1154
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1158
 msgid "&Orthogonal"
 msgstr "&Օրթոգոնալ/անկյունների ներգրավում"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1155
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1159
 msgid "&About"
 msgstr "&Մեր մասին"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1156
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1160
 msgid "&Documentation"
 msgstr "&Փաստաթղթեր"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1157
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1161
 #, fuzzy
 msgid "&Offline Documentation"
 msgstr "&Փաստաթղթեր"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1158
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1162
 #, fuzzy
 msgid "&Offline Cheat Sheet"
 msgstr "&Սևագրիր"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1159
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1163
 msgid "Clear Recent"
 msgstr "Մաքրել վերջին նիշքերը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1160
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1164
 msgid "Export as &DXF..."
 msgstr "Պահպանել որպես &DXF..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1161
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1163
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1165
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1167
 msgid "Revoke Trusted Python Files"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1165
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1169
 msgid "&Close"
 msgstr "&Փակել"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1167
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1171
 msgid "Ctrl+W"
 msgstr "Ctrl+W"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1169
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1173
 msgid "&Preferences"
 msgstr "&Կարգավորումներ"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1170
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1174
 msgid "&Find..."
 msgstr "&Գտնել"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1172
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1176
 msgid "Ctrl+F"
 msgstr "Ctrl+F"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1174
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1178
 msgid "Fin&d and Replace..."
 msgstr "Գտնել և &փոխարինել"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1176
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1180
 msgid "Ctrl+Alt+F"
 msgstr "Ctrl+Alt+F"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1178
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1182
 msgid "Find Ne&xt"
 msgstr "&Փնտրել հաջորդը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1180
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1184
 msgid "Ctrl+G"
 msgstr "Ctrl+G"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1182
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1186
 msgid "Find Pre&vious"
 msgstr "&Փնտրել նախորդը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1184
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1188
 msgid "Ctrl+Shift+G"
 msgstr "Ctrl+Shift+G"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1186
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1190
 msgid "Use Se&lection for Find"
 msgstr "&Օգտագործել ընտրանքը փնտրելու համար"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1188
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1192
 msgid "Ctrl+E"
 msgstr "Ctrl+E"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1190
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1194
 msgid "Jump to next error"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1192
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1196
 #, fuzzy
 msgid "Ctrl+Alt+E"
 msgstr "Ctrl+Alt+F"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1194
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1198
 msgid "&Flush Caches"
 msgstr "&Մաքրել «քեշը»"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1195
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1199
 msgid "&OpenSCAD Homepage"
 msgstr "&OpenSCAD գլխավոր կայք"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1196
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1200
 msgid "&Automatic Reload and Render"
 msgstr "&Ավտոմատ բեռնում և հրապարակում"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1197
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1201
 msgid "Export as &Image..."
 msgstr "&Արտահանել որպես նկար..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1198
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1202
+msgid "Export as &HTML Viewer..."
+msgstr "Արտահանել որպես &HTML դիտիչ..."
+
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1204
+msgid "Export a page that shows the parts in 3D, to scale, in any browser"
+msgstr "Արտահանել էջ, որը ցանկացած դիտարկիչում ցույց է տալիս մասերը 3D-ով և մասշտաբով"
+
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1206
 msgid "Export as &CSG..."
 msgstr "Արտահանել որպես &CSG..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1199
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1207
 msgid "&Library info"
 msgstr "&Գրադարանի մասին"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1200
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1208
 msgid "Show &Library Folder..."
 msgstr "Ցուցադրել &Գրադարանի պանակը..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1201
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1209
 msgid "Reset View"
 msgstr "Բերել սկզբնական տեսքի"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1202
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1210
 msgid "Export as S&VG..."
 msgstr "Արտահանել որպես &SVG..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1203
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1211
 msgid "Export as &AMF..."
 msgstr "Արտահանել որպես &AMF..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1204
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1212
 msgid "Export as &3MF..."
 msgstr "Արտահանել որպես &AMF..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1205
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1213
 msgid "Zoom In"
 msgstr "Մոտեցնել"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1207
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1215
 msgid "Ctrl+]"
 msgstr "Ctrl+]"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1209
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1217
 msgid "Zoom Out"
 msgstr "Հեռվացնել"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1211
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1219
 msgid "Ctrl+["
 msgstr "Ctrl+["
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1213
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1221
 msgid "View All"
 msgstr "Տեսնել բոլորը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1215
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1223
 msgid "Ctrl+Shift+V"
 msgstr "Ctrl+Shift+V"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1217
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1225
 msgid "Conv&ert Tabs to Spaces"
 msgstr "Փոխակերպել ներդիները տարածքների"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1218
-msgid "Toggle Bookmark"
-msgstr ""
-
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1220
-#, fuzzy
-msgid "Ctrl+F2"
-msgstr "Ctrl+F"
-
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1222
-msgid "Jump to next bookmark"
-msgstr ""
-
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1224
-#, fuzzy
-msgid "F2"
-msgstr "F12"
-
 #: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1226
-msgid "Jump to previous bookmark"
+msgid "Toggle Bookmark"
 msgstr ""
 
 #: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1228
 #, fuzzy
+msgid "Ctrl+F2"
+msgstr "Ctrl+F"
+
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1230
+msgid "Jump to next bookmark"
+msgstr ""
+
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1232
+#, fuzzy
+msgid "F2"
+msgstr "F12"
+
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1234
+msgid "Jump to previous bookmark"
+msgstr ""
+
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1236
+#, fuzzy
 msgid "Shift+F2"
 msgstr "Ctrl+Shift+C"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1230
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1238
 #, fuzzy
 msgid "Hide Editor toolbar"
 msgstr "Թաքցնել գործիքների վահանակը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1231
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1239
 msgid "U&nindent"
 msgstr "Հեռացնել դատարկ տողերը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1233
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1241
 msgid "Ctrl+Shift+I"
 msgstr "Ctrl+Shift+I"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1235
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1243
 msgid "&Cheat Sheet"
 msgstr "&Սևագրիր"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1236
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1244
 #, fuzzy
 msgid "Export as PDF..."
 msgstr "Պահպանել որպես &DXF..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1237
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1245
 #, fuzzy
 msgid "Hide 3D View toolbar"
 msgstr "Թաքցնել գործիքների վահանակը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1238
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1246
 #, fuzzy
 msgid "&Next Window\tCtrl+K"
 msgstr "&Փնտրել նախորդը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1239
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1247
 #, fuzzy
 msgid "&Previous Window\tCtrl+H"
 msgstr "&Փնտրել նախորդը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1240
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1248
 #, fuzzy
 msgid "Insert Template"
 msgstr "Տեղադրել ներդիր"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1242
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1250
 msgid "Alt+Ins"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1244
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1252
 msgid "Fold/Unfoll All"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1245
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1253
 msgid "Jump To ..."
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1247
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1255
 #, fuzzy
 msgid "Ctrl+J"
 msgstr "Ctrl+N"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1249
-#: src/gui/MainWindow.cc:1266 src/gui/MainWindow.cc:1273
-#: src/gui/MainWindow.cc:1286 src/gui/MainWindow.cc:1291
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1257
+#: src/gui/MainWindow.cc:1272 src/gui/MainWindow.cc:1279
+#: src/gui/MainWindow.cc:1292 src/gui/MainWindow.cc:1297
 msgid "Create Virtual Environment"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1250
-#: src/gui/MainWindow.cc:1308
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1258
+#: src/gui/MainWindow.cc:1314
 msgid "Select Virtual Environment"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1251
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1259
 #: build/OpenSCADLibInternal_autogen/include/ui_OctoPrintApiKeyDialog.h:107
 msgid "Message"
 msgstr "Հաղորդագրություն"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1254
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1262
 msgid "&File"
 msgstr "&Նիշք"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1255
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1263
 msgid "Recen&t Files"
 msgstr "&Վերջին նիշքերը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1256
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1264
 msgid "&Examples"
 msgstr "&Օրինակներ"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1257
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1265
 msgid "E&xport"
 msgstr "&Արտահանել"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1258
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1266
 msgid "Python"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1259
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1267
 msgid "&Edit"
 msgstr "&Խմբագրել"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1260
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1268
 msgid "&Design"
 msgstr "&Դիզայն"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1261
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1269
 msgid "&View"
 msgstr "&Տեսք"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1262
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1270
 msgid "&Help"
 msgstr "&Օգնություն"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1263
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1271
 #, fuzzy
 msgid "&Window"
 msgstr "&Փնտրել նախորդը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1264
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1272
 msgid "Find"
 msgstr "Փնտրել"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1265
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1269
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1273
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1277
 msgid "Replace"
 msgstr "Փոխարինել"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1267
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1275
 msgid "Search string"
 msgstr "Գտնել շարք"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1268
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1276
 msgid "Replacement string"
 msgstr "Փոխարինել շարքը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1271
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1279
 #, fuzzy
 msgid "Previous"
 msgstr "&Փնտրել նախորդը"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1272
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1280
 msgid "Next"
 msgstr "Հաջորդ"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1273
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1281
 msgid "Done"
 msgstr "Կատարված"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1274
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1282
 msgid "Customizer Widget"
 msgstr "Հարմարեցնել Widget֊ը"
 
@@ -2842,9 +2850,9 @@ msgstr "«%1$s»֊ը օգտատիրոջ գունային համակարգ չէ։
 msgid "Can't delete '%1$s': %2$s"
 msgstr "Չհաջողվեց ջնջել «%1$s» նիշքը: %2$s"
 
-#: src/gui/Animate.cc:302 src/gui/MainWindow.cc:2038 src/gui/MainWindow.cc:2075
-#: src/gui/MainWindow.cc:2079 src/gui/MainWindow.cc:2118
-#: src/gui/MainWindow.cc:2326
+#: src/gui/Animate.cc:302 src/gui/MainWindow.cc:2052 src/gui/MainWindow.cc:2089
+#: src/gui/MainWindow.cc:2093 src/gui/MainWindow.cc:2132
+#: src/gui/MainWindow.cc:2330
 msgid "Click to start measuring"
 msgstr "Սեղմեք՝ չափումը սկսելու համար"
 
@@ -3029,46 +3037,46 @@ msgstr "The QGAMEPAD դրայվերը  multiplattform Gamepad֊ի աւակցմա
 msgid "Toggle Perspective"
 msgstr "Փոխարկել հեռանկարը"
 
-#: src/gui/MainWindow.cc:437
+#: src/gui/MainWindow.cc:445
 msgid "Show/Hide Console"
 msgstr "Ցուցադրել/թաքցնել վահանակը"
 
-#: src/gui/MainWindow.cc:908
+#: src/gui/MainWindow.cc:916
 msgid "Compile error."
 msgstr "Կառուցման/կամպիլիացիայի/ սխալմունք։"
 
-#: src/gui/MainWindow.cc:911
+#: src/gui/MainWindow.cc:919
 msgid "Error while compiling '%1'."
 msgstr "Կոմպիլացիայի ժամանակ խնդիր է ծագել '%1'."
 
-#: src/gui/MainWindow.cc:916
+#: src/gui/MainWindow.cc:924
 msgid "Compilation generated %1 warning."
 msgid_plural "Compilation generated %1 warnings."
 msgstr[0] " Կառուցումը իրականացվել %1 Զգուշացում։"
 msgstr[1] "Կոմպիլացիան ստեղծված է %1 զգուշացումներ։"
 
-#: src/gui/MainWindow.cc:929
+#: src/gui/MainWindow.cc:937
 #, fuzzy
 msgid ""
 " For details see the <a href=\"#errorlog\">error log</a> and <a "
 "href=\"#console\">console window</a>."
 msgstr "Տեսնել ավելին՝ <a href=\"#console\">վահանակի պատուհանը</a>."
 
-#: src/gui/MainWindow.cc:1251
+#: src/gui/MainWindow.cc:1257
 msgid "Trusted Files"
 msgstr ""
 
-#: src/gui/MainWindow.cc:1648
+#: src/gui/MainWindow.cc:1654
 msgid ""
 "Python files can potentially contain harmful stuff.\n"
 "Do you trust this file ?\n"
 msgstr ""
 
-#: src/gui/MainWindow.cc:1756
+#: src/gui/MainWindow.cc:1762
 msgid "Application"
 msgstr "Ծրագիր"
 
-#: src/gui/MainWindow.cc:1757
+#: src/gui/MainWindow.cc:1763
 msgid ""
 "The document has been modified.\n"
 "Do you really want to reload the file?"
@@ -3076,82 +3084,91 @@ msgstr ""
 "Փաստաթուղթը փոփոխված է.\n"
 "Իսկապե՞ս ցանկանում եք այն վերաբեռնել։"
 
-#: src/gui/MainWindow.cc:2040
+#: src/gui/MainWindow.cc:2054
 msgid "No top level geometry; render something to enable measurements"
 msgstr ""
 "Վերին մակարդակի երկրաչափություն չկա։ Հրապարակեք որևէ բան՝ չափումները "
 "միացնելու համար"
 
-#: src/gui/MainWindow.cc:2080
+#: src/gui/MainWindow.cc:2094
 msgid "Click to cancel measurement"
 msgstr "Սեղմեք՝ չափումը չեղարկելու համար"
 
-#: src/gui/MainWindow.cc:2245
-msgid "Also here: %1"
-msgstr "Նաև այստեղ՝ %1"
-
-#: src/gui/MainWindow.cc:2641
+#: src/gui/MainWindow.cc:2645
 msgid "Export %1 File"
 msgstr "Արտահանել նիշք %1"
 
-#: src/gui/MainWindow.cc:2642
+#: src/gui/MainWindow.cc:2646
 msgid "%1 Files (*%2)"
 msgstr "%1 Նիշքեր (*%2)"
 
-#: src/gui/MainWindow.cc:2690
+#: src/gui/MainWindow.cc:2669
+msgid "Export HTML Viewer"
+msgstr "Արտահանել HTML դիտիչ"
+
+#: src/gui/MainWindow.cc:2670
+msgid "HTML Files (*.html)"
+msgstr "HTML Նիշքեր (*.html)"
+
+#: src/gui/MainWindow.cc:2686 src/io/export.cc:248
+#, fuzzy, c-format
+msgid "Can't open file \"%1$s\" for export"
+msgstr "Նիշքը բացել հնարավոր չէ\"%1$s\" տարածման համար"
+
+#: src/gui/MainWindow.cc:2737
 msgid "Export CSG File"
 msgstr "Արտահանել CSG նիշքը"
 
-#: src/gui/MainWindow.cc:2691
+#: src/gui/MainWindow.cc:2738
 msgid "CSG Files (*.csg)"
 msgstr "CSG Նիշքեր (*.csg)"
 
-#: src/gui/MainWindow.cc:2714
+#: src/gui/MainWindow.cc:2761
 msgid "Export Image"
 msgstr "Արտահանել նկար"
 
-#: src/gui/MainWindow.cc:2714
+#: src/gui/MainWindow.cc:2761
 msgid "PNG Files (*.png)"
 msgstr "PNG Նիշքեր (*.png)"
 
-#: src/gui/MainWindow.cc:3141 src/gui/TabManager.cc:725
+#: src/gui/MainWindow.cc:3189 src/gui/TabManager.cc:725
 #: src/gui/TabManager.cc:776
 msgid "Untitled.scad"
 msgstr "Անանուն.scad"
 
-#: src/gui/MainWindow.cc:3740
+#: src/gui/MainWindow.cc:3798
 msgid "Render (F6) to enable measurements"
 msgstr "Հրապարակեք (F6)՝ չափումները միացնելու համար"
 
-#: src/gui/MainWindow.cc:3779
+#: src/gui/MainWindow.cc:3837
 msgid "&Editor"
 msgstr "&Խմբագիր"
 
-#: src/gui/MainWindow.cc:3780
+#: src/gui/MainWindow.cc:3838
 msgid "&Console"
 msgstr "&Վահանակ"
 
-#: src/gui/MainWindow.cc:3781
+#: src/gui/MainWindow.cc:3839
 msgid "C&ustomizer"
 msgstr "&Անհատական հարմարեցում"
 
-#: src/gui/MainWindow.cc:3782
+#: src/gui/MainWindow.cc:3840
 msgid "Error-&Log"
 msgstr "&Սխալների մատյան"
 
-#: src/gui/MainWindow.cc:3783
+#: src/gui/MainWindow.cc:3841
 msgid "&Animate"
 msgstr "&Կենդանացնել"
 
-#: src/gui/MainWindow.cc:3784
+#: src/gui/MainWindow.cc:3842
 msgid "&Font List"
 msgstr "&Տառատեսակի ցանկ"
 
-#: src/gui/MainWindow.cc:3785
+#: src/gui/MainWindow.cc:3843
 msgid "C&olor List"
 msgstr "&Գույների ցանկ"
 
-#: src/gui/MainWindow.cc:3786
+#: src/gui/MainWindow.cc:3844
 msgid "&Viewport-Control"
 msgstr "&Դիտման կառավարում"
 
@@ -3333,12 +3350,7 @@ msgstr ""
 msgid "negative distances are not supported"
 msgstr ""
 
-#: src/io/export.cc:243
-#, fuzzy, c-format
-msgid "Can't open file \"%1$s\" for export"
-msgstr "Նիշքը բացել հնարավոր չէ\"%1$s\" տարածման համար"
-
-#: src/io/export.cc:259
+#: src/io/export.cc:265
 #, fuzzy, c-format
 msgid "\"%1$s\" write error. (Disk full?)"
 msgstr "ՍԽԱԼՄՈՒՆՔ: \"%1$s\" չստացվեց պահել/գրել (Սկավառակը լցված է?)"
@@ -3424,6 +3436,9 @@ msgstr ""
 "հնարավոր է նաև կարդալ դիզայնի կարգաբերումները DXF նիշքերից: Բացի DXF "
 "նիշքերից, OpenSCAD- ը կարող է կարդալ և ստեղծել 3D մոդելներ STL և OFF նիշքերի "
 "ձևաչափերով:"
+
+#~ msgid "Also here: %1"
+#~ msgstr "Նաև այստեղ՝ %1"
 
 #~ msgid "OpenSCAD Font List"
 #~ msgstr "OpenSCAD Տառատեսակների ցանկ"

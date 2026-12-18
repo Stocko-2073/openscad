@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCAD 2022.03.05\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-09 09:41-0400\n"
+"POT-Creation-Date: 2026-12-17 12:25-0500\n"
 "PO-Revision-Date: 2023-02-14 16:47+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <(nothing)>\n"
@@ -557,7 +557,7 @@ msgstr "&ჩვენება"
 
 #: build/OpenSCADLibInternal_autogen/include/ui_ErrorLog.h:101
 #: build/OpenSCADLibInternal_autogen/include/ui_FontList.h:306
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1270
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1278
 msgid "All"
 msgstr "ყველა"
 
@@ -1178,713 +1178,721 @@ msgstr "OpenSCAD-ის ბიბლიოთეკისა და აგებ
 msgid "&OK"
 msgstr "&დიახ"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:985
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:989
 msgid "&New File"
 msgstr "&ახალი ფაილი"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:987
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:991
 msgid "Ctrl+N"
 msgstr "Ctrl+N"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:989
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:993
 msgid "New Window"
 msgstr "ახალი ფანჯარა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:990
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:994
 msgid "&Open File"
 msgstr "&ფაილის გახსნა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:992
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:996
 msgid "Ctrl+O"
 msgstr "Ctrl+O"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:994
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:998
 msgid "Open in New Window"
 msgstr "ახალ ფანჯარაში გახსნა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:995
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:999
 msgid "&Save"
 msgstr "&შენახვა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:997
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1001
 msgid "Ctrl+S"
 msgstr "Ctrl+S"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:999
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1003
 msgid "Save &As..."
 msgstr "შეინახვა &როგორც..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1001
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1005
 msgid "Ctrl+Shift+S"
 msgstr "Ctrl+Shift+S"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1003
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1007
 msgid "Save a Copy"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1004
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1008
 msgid "Save All"
 msgstr "ყველას შენახვა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1005
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1009
 msgid "&Reload"
 msgstr "თავიდან ჩატვირთვა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1007
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1011
 msgid "Ctrl+R"
 msgstr "Ctrl+R"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1009
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1013
 msgid "&Quit"
 msgstr "&გასვლა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1011
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1015
 msgid "Ctrl+Q"
 msgstr "Ctrl+Q"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1013
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1017
 msgid "&Undo"
 msgstr "დაბრუნება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1015
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1019
 msgid "Ctrl+Z"
 msgstr "Ctrl+Z"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1017
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1021
 msgid "&Redo"
 msgstr "&გამეორება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1019
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1023
 msgid "Ctrl+Shift+Z"
 msgstr "Ctrl+Shift+Z"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1022
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1026
 msgid "Ctrl+Y"
 msgstr "Ctrl+Y"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1024
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1028
 msgid "Cu&t"
 msgstr "ამ&ოჭრა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1026
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1030
 msgid "Ctrl+X"
 msgstr "Ctrl+X"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1028
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1032
 msgid "&Copy"
 msgstr "&კოპირება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1030
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1034
 msgid "Ctrl+C"
 msgstr "Ctrl+C"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1032
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1036
 msgid "&Paste"
 msgstr "&ჩასმა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1034
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1038
 msgid "Ctrl+V"
 msgstr "Ctrl+V"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1036
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1040
 msgid "&Indent"
 msgstr "&შეწევა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1038
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1042
 msgid "Ctrl+I"
 msgstr "Ctrl+I"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1040
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1044
 msgid "C&omment"
 msgstr "&კომენტარი"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1042
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1046
 msgid "Ctrl+D"
 msgstr "Ctrl+D"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1044
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1048
 msgid "Unco&mment"
 msgstr "&კომენტარის მოხსნა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1046
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1050
 msgid "Ctrl+Shift+D"
 msgstr "Ctrl+Shift+D"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1048
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1052
 msgid "Show Next Tab"
 msgstr "შემდეგი ჩანართის ჩვენება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1050
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1054
 msgid "Ctrl+Tab"
 msgstr "Ctrl+Tab"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1052
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1056
 msgid "Show Previous Tab"
 msgstr "წინა ჩანართის ჩვენება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1054
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1058
 msgid "Ctrl+Shift+Tab"
 msgstr "Ctrl+Shift+Tab"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1056
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1060
 msgid "Copy viewport ima&ge"
 msgstr "&ვიუპორტის შემცველობის კოპირება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1058
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1062
 msgid "Ctrl+Shift+C"
 msgstr "Ctrl+Shift+C"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1060
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1064
 msgid "Copy viewport transl&ation"
 msgstr "ვიუპორტის გაატანითი მოძრაობის &კოპირება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1062
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1066
 msgid "Ctrl+T"
 msgstr "Ctrl+T"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1064
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1068
 msgid "Cop&y viewport rotation"
 msgstr "ვიუპორტის &მობრუნების კოპირება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1065
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1069
 msgid "Copy vie&wport distance"
 msgstr "&ვიუპორტის მანძილის კოპირება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1066
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1070
 msgid "Copy vie&wport fov"
 msgstr "&ვიუპორტის მხედველობის ველის კოპირება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1067
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1071
 msgid "Increase Font &Size"
 msgstr "ფონტის ზომის &გაზრდა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1069
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1073
 msgid "Ctrl++"
 msgstr "Ctrl++"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1071
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1075
 msgid "Decrease Font Si&ze"
 msgstr "ფონტის ზომის &შემცირება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1073
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1077
 msgid "Ctrl+-"
 msgstr "Ctrl+-"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1075
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1079
 msgid "&Reload and Render"
 msgstr "&თავიდან ჩატვირთვა და რენდერი"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1077
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1081
 msgid "F4"
 msgstr "F4"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1079
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1083
 msgid "R&ender"
 msgstr "&რენდერი"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1081
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1085
 msgid "F6"
 msgstr "F6"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1083
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1087
 msgid "&3D Print"
 msgstr "&3D ბეჭდვა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1085
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1089
 msgid "F8"
 msgstr "F8"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1087
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1091
 msgid "Measure &Distance"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1089
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1093
 msgid "D"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1091
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1095
 #, fuzzy
 msgid "Measure &Angle"
 msgstr "გაბარიტები: ფართობი"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1093
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1097
 msgid "A"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1095
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1099
 msgid "&Check Validity"
 msgstr "&სისწორის გადამოწმება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1096
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1100
 msgid "Display A&ST..."
 msgstr "A&ST-ის ჩვენება..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1097
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1101
 msgid "Display CSG &Tree..."
 msgstr "CSG-ის ხის ჩვენება..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1098
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1102
 #, fuzzy
 msgid "Export as &STL (binary)..."
 msgstr "&STL-ის სახით გატანა..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1099
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1103
 #, fuzzy
 msgid "Export as &STL (ascii)..."
 msgstr "&STL-ის სახით გატანა..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1100
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1104
 #, fuzzy
 msgid "Export as &OBJ..."
 msgstr "&OFF-ის სახით გატანა..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1101
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1105
 #, fuzzy
 msgid "Export as &POV..."
 msgstr "&OFF-ის სახით გატანა..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1102
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1106
 msgid "Export as &OFF..."
 msgstr "&OFF-ის სახით გატანა..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1103
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1107
 msgid "Export as &WRL..."
 msgstr "&WRL-ის სახით გატანა..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1104
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1108
 msgid "Show Edges"
 msgstr "კიდეების ჩვენება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1106
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1110
 msgid "Ctrl+1"
 msgstr "Ctrl+1"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1108
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1112
 msgid "Interference Check"
 msgstr "გადაფარვის შემოწმება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1110
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1114
 msgid "Highlight overlapping parts (interference check)"
 msgstr "ერთმანეთზე გადაფარული ნაწილების გამოკვეთა (გადაფარვის შემოწმება)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1112
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1116
 msgid "Show Axes"
 msgstr "ღერძების ჩვენება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1114
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1118
 msgid "Ctrl+2"
 msgstr "Ctrl+2"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1116
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1120
 msgid "Show Crosshairs"
 msgstr "გადაჯვარედინებების ჩვენება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1118
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1122
 msgid "Ctrl+3"
 msgstr "Ctrl+3"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1120
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1124
 msgid "Show Scale Markers"
 msgstr "მასშტაბის ჭდეების ჩვენება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1121
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1125
 msgid "&Top"
 msgstr "&ზედა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1123
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1127
 msgid "Ctrl+4"
 msgstr "Ctrl+4"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1125
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1129
 msgid "&Bottom"
 msgstr "ქ&ვედა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1127
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1131
 msgid "Ctrl+5"
 msgstr "Ctrl+5"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1129
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1133
 msgid "&Left"
 msgstr "&მარცხენა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1131
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1135
 msgid "Ctrl+6"
 msgstr "Ctrl+6"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1133
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1137
 msgid "&Right"
 msgstr "მ&არჯვენა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1135
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1139
 msgid "Ctrl+7"
 msgstr "Ctrl+7"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1137
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1141
 msgid "&Front"
 msgstr "&წინა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1139
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1143
 msgid "Ctrl+8"
 msgstr "Ctrl+8"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1141
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1145
 msgid "Bac&k"
 msgstr "&უკან"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1143
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1147
 msgid "Ctrl+9"
 msgstr "Ctrl+9"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1145
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1149
 msgid "&Diagonal"
 msgstr "&დიაგონალური"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1147
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1151
 msgid "Ctrl+0"
 msgstr "Ctrl+0"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1149
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1153
 msgid "Ce&nter"
 msgstr "&ცენტრი"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1151
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1155
 msgid "Ctrl+Shift+0"
 msgstr "Ctrl+Shift+0"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1153
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1157
 msgid "&Perspective"
 msgstr "&პერსპექტივა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1154
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1158
 msgid "&Orthogonal"
 msgstr "&ორთოგონალური"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1155
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1159
 msgid "&About"
 msgstr "შ&ესახებ"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1156
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1160
 msgid "&Documentation"
 msgstr "&დოკუმენტაცია"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1157
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1161
 msgid "&Offline Documentation"
 msgstr "&ავტონომიური დოკუმენტაცია"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1158
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1162
 msgid "&Offline Cheat Sheet"
 msgstr "&ავტონომიური მინიშნებები"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1159
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1163
 msgid "Clear Recent"
 msgstr "უახლესების გასუფავება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1160
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1164
 msgid "Export as &DXF..."
 msgstr "&DXF-ის სახით გატანა..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1161
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1163
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1165
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1167
 msgid "Revoke Trusted Python Files"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1165
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1169
 msgid "&Close"
 msgstr "&დახურვა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1167
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1171
 msgid "Ctrl+W"
 msgstr "Ctrl+W"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1169
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1173
 msgid "&Preferences"
 msgstr "&გამართვა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1170
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1174
 msgid "&Find..."
 msgstr "&პოვნა..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1172
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1176
 msgid "Ctrl+F"
 msgstr "Ctrl+F"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1174
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1178
 msgid "Fin&d and Replace..."
 msgstr "&ძებნა და ჩანაცვლება..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1176
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1180
 msgid "Ctrl+Alt+F"
 msgstr "Ctrl+Alt+F"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1178
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1182
 msgid "Find Ne&xt"
 msgstr "&შემდეგის პოვნა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1180
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1184
 msgid "Ctrl+G"
 msgstr "Ctrl+G"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1182
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1186
 msgid "Find Pre&vious"
 msgstr "&წინას მოძებნა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1184
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1188
 msgid "Ctrl+Shift+G"
 msgstr "Ctrl+Shift+G"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1186
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1190
 msgid "Use Se&lection for Find"
 msgstr "&მონიშნულის მოძებნა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1188
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1192
 msgid "Ctrl+E"
 msgstr "Ctrl+E"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1190
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1194
 msgid "Jump to next error"
 msgstr "შემდეგ შეცდომაზე გადასვლა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1192
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1196
 msgid "Ctrl+Alt+E"
 msgstr "Ctrl+Alt+E"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1194
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1198
 msgid "&Flush Caches"
 msgstr "&კეშის გასუფთავება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1195
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1199
 msgid "&OpenSCAD Homepage"
 msgstr "&OpenSCAD-ის საწყისი გვერდი"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1196
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1200
 msgid "&Automatic Reload and Render"
 msgstr "&ავტომატური თავიდან ჩატვირთვა და რენდერი"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1197
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1201
 msgid "Export as &Image..."
 msgstr "&გამოსახულების სახით გატანა..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1198
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1202
+msgid "Export as &HTML Viewer..."
+msgstr "&HTML მნახველის სახით გატანა..."
+
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1204
+msgid "Export a page that shows the parts in 3D, to scale, in any browser"
+msgstr "გვერდის გატანა, რომელიც ნაწილებს 3D-ში და მასშტაბურად ნებისმიერ ბრაუზერში აჩვენებს"
+
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1206
 msgid "Export as &CSG..."
 msgstr "&CSG-ის სახით გატანა..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1199
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1207
 msgid "&Library info"
 msgstr "&ბიბლიოთეკის ინფორმაცია"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1200
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1208
 msgid "Show &Library Folder..."
 msgstr "&ბიბლიოთეკის საქაღალდის ჩვენება..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1201
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1209
 msgid "Reset View"
 msgstr "ხედის საწყის მნიშვნელობაზე დაბრუნება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1202
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1210
 msgid "Export as S&VG..."
 msgstr "S&VG-ის სახით გატანა..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1203
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1211
 msgid "Export as &AMF..."
 msgstr "&AMF-ის სახით გატანა..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1204
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1212
 msgid "Export as &3MF..."
 msgstr "&3MF-ის სახით გატანა..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1205
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1213
 msgid "Zoom In"
 msgstr "გადიდება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1207
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1215
 msgid "Ctrl+]"
 msgstr "Ctrl+]"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1209
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1217
 msgid "Zoom Out"
 msgstr "და_პატარავება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1211
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1219
 msgid "Ctrl+["
 msgstr "Ctrl+["
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1213
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1221
 msgid "View All"
 msgstr "ყველას ნახვა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1215
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1223
 msgid "Ctrl+Shift+V"
 msgstr "Ctrl+Shift+V"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1217
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1225
 msgid "Conv&ert Tabs to Spaces"
 msgstr "&ტაბულაციის გამოტოვებებით შეცვლა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1218
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1226
 msgid "Toggle Bookmark"
 msgstr "სანიშნის გადართვა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1220
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1228
 msgid "Ctrl+F2"
 msgstr "Ctrl+F2"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1222
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1230
 msgid "Jump to next bookmark"
 msgstr "შემდეგ სანიშნზე გადასვლა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1224
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1232
 msgid "F2"
 msgstr "F2"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1226
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1234
 msgid "Jump to previous bookmark"
 msgstr "წინა სანიშნზე გადასვლა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1228
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1236
 msgid "Shift+F2"
 msgstr "Shift+F2"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1230
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1238
 msgid "Hide Editor toolbar"
 msgstr "რედაქტორის პანელის დამალვა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1231
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1239
 msgid "U&nindent"
 msgstr "&შეწევების გაუქმება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1233
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1241
 msgid "Ctrl+Shift+I"
 msgstr "Ctrl+Shift+I"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1235
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1243
 msgid "&Cheat Sheet"
 msgstr "&მინიშნებები"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1236
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1244
 msgid "Export as PDF..."
 msgstr "PDF-ად გატანა..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1237
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1245
 msgid "Hide 3D View toolbar"
 msgstr "3D ხელსაწყოთა ზოლის დამალვა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1238
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1246
 #, fuzzy
 msgid "&Next Window\tCtrl+K"
 msgstr "&შემდეგი ფანჯარა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1239
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1247
 #, fuzzy
 msgid "&Previous Window\tCtrl+H"
 msgstr "&წინა ფანჯარა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1240
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1248
 msgid "Insert Template"
 msgstr "შაბლონის ჩასმა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1242
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1250
 msgid "Alt+Ins"
 msgstr "Alt+Ins"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1244
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1252
 msgid "Fold/Unfoll All"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1245
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1253
 msgid "Jump To ..."
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1247
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1255
 #, fuzzy
 msgid "Ctrl+J"
 msgstr "Ctrl+N"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1249
-#: src/gui/MainWindow.cc:1266 src/gui/MainWindow.cc:1273
-#: src/gui/MainWindow.cc:1286 src/gui/MainWindow.cc:1291
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1257
+#: src/gui/MainWindow.cc:1272 src/gui/MainWindow.cc:1279
+#: src/gui/MainWindow.cc:1292 src/gui/MainWindow.cc:1297
 msgid "Create Virtual Environment"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1250
-#: src/gui/MainWindow.cc:1308
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1258
+#: src/gui/MainWindow.cc:1314
 msgid "Select Virtual Environment"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1251
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1259
 #: build/OpenSCADLibInternal_autogen/include/ui_OctoPrintApiKeyDialog.h:107
 msgid "Message"
 msgstr "შეტყობინება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1254
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1262
 msgid "&File"
 msgstr "&ფაილი"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1255
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1263
 msgid "Recen&t Files"
 msgstr "&უახლესი ფაილები"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1256
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1264
 msgid "&Examples"
 msgstr "&მაგალითები"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1257
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1265
 msgid "E&xport"
 msgstr "&გატანა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1258
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1266
 msgid "Python"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1259
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1267
 msgid "&Edit"
 msgstr "&ჩასწორება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1260
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1268
 msgid "&Design"
 msgstr "&დიზაინი"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1261
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1269
 msgid "&View"
 msgstr "_ხედი"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1262
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1270
 msgid "&Help"
 msgstr "&დახმარება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1263
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1271
 msgid "&Window"
 msgstr "&ფანჯარა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1264
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1272
 msgid "Find"
 msgstr "მოძებნა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1265
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1269
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1273
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1277
 msgid "Replace"
 msgstr "ჩანაცვლება"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1267
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1275
 msgid "Search string"
 msgstr "საძებნი სტრიქონი"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1268
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1276
 msgid "Replacement string"
 msgstr "ჩასანაცვლებელი სტრიქონი"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1271
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1279
 msgid "Previous"
 msgstr "წინა"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1272
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1280
 msgid "Next"
 msgstr "შემდეგი"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1273
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1281
 msgid "Done"
 msgstr "დასრულებულია"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1274
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1282
 msgid "Customizer Widget"
 msgstr "მომრგების ვიჯეტი"
 
@@ -2805,9 +2813,9 @@ msgstr "'%1$s' მომხმარებლის ფერების სქ
 msgid "Can't delete '%1$s': %2$s"
 msgstr "'%1$s'-ის წაშლა შეუძლებელია: %2$s"
 
-#: src/gui/Animate.cc:302 src/gui/MainWindow.cc:2038 src/gui/MainWindow.cc:2075
-#: src/gui/MainWindow.cc:2079 src/gui/MainWindow.cc:2118
-#: src/gui/MainWindow.cc:2326
+#: src/gui/Animate.cc:302 src/gui/MainWindow.cc:2052 src/gui/MainWindow.cc:2089
+#: src/gui/MainWindow.cc:2093 src/gui/MainWindow.cc:2132
+#: src/gui/MainWindow.cc:2330
 msgid "Click to start measuring"
 msgstr "დააწკაპუნეთ გაზომვის დასაწყებად"
 
@@ -2987,25 +2995,25 @@ msgstr "QGAMEPAD მრავალპლატფორმული გეი�
 msgid "Toggle Perspective"
 msgstr "პერსპექტივის გადართვა"
 
-#: src/gui/MainWindow.cc:437
+#: src/gui/MainWindow.cc:445
 msgid "Show/Hide Console"
 msgstr "კონსოლის ჩვენება/დამალვა"
 
-#: src/gui/MainWindow.cc:908
+#: src/gui/MainWindow.cc:916
 msgid "Compile error."
 msgstr "აგების შეცდომა."
 
-#: src/gui/MainWindow.cc:911
+#: src/gui/MainWindow.cc:919
 msgid "Error while compiling '%1'."
 msgstr "შეცდომა '%1'-ის აგებისას."
 
-#: src/gui/MainWindow.cc:916
+#: src/gui/MainWindow.cc:924
 msgid "Compilation generated %1 warning."
 msgid_plural "Compilation generated %1 warnings."
 msgstr[0] "აგებისას ნაპოვნია %1 გაფრთხილება."
 msgstr[1] "აგებისას ნაპოვნია %1 გაფრთხილება."
 
-#: src/gui/MainWindow.cc:929
+#: src/gui/MainWindow.cc:937
 msgid ""
 " For details see the <a href=\"#errorlog\">error log</a> and <a "
 "href=\"#console\">console window</a>."
@@ -3013,21 +3021,21 @@ msgstr ""
 " დეტალებისთვის იხილეთ <a href=\"#errorlog\">შეცდომების ჟურნალი</a> და <a "
 "href=\"#console\">კონსოლის ფანჯარა</a>."
 
-#: src/gui/MainWindow.cc:1251
+#: src/gui/MainWindow.cc:1257
 msgid "Trusted Files"
 msgstr ""
 
-#: src/gui/MainWindow.cc:1648
+#: src/gui/MainWindow.cc:1654
 msgid ""
 "Python files can potentially contain harmful stuff.\n"
 "Do you trust this file ?\n"
 msgstr ""
 
-#: src/gui/MainWindow.cc:1756
+#: src/gui/MainWindow.cc:1762
 msgid "Application"
 msgstr "აპლიკაცია"
 
-#: src/gui/MainWindow.cc:1757
+#: src/gui/MainWindow.cc:1763
 msgid ""
 "The document has been modified.\n"
 "Do you really want to reload the file?"
@@ -3035,81 +3043,90 @@ msgstr ""
 "დოკუმენტი შეიცვალა.\n"
 "მართლა გნებავთ ფაილის თავიდან ჩატვირთვა?"
 
-#: src/gui/MainWindow.cc:2040
+#: src/gui/MainWindow.cc:2054
 msgid "No top level geometry; render something to enable measurements"
 msgstr ""
 "ზედა დონის გეომეტრია არ არსებობს; გაზომვების ჩასართავად ჯერ რენდერი გაუშვით"
 
-#: src/gui/MainWindow.cc:2080
+#: src/gui/MainWindow.cc:2094
 msgid "Click to cancel measurement"
 msgstr "დააწკაპუნეთ გაზომვის გასაუქმებლად"
 
-#: src/gui/MainWindow.cc:2245
-msgid "Also here: %1"
-msgstr "ასევე აქ: %1"
-
-#: src/gui/MainWindow.cc:2641
+#: src/gui/MainWindow.cc:2645
 msgid "Export %1 File"
 msgstr "%1 ფაილის გატანა"
 
-#: src/gui/MainWindow.cc:2642
+#: src/gui/MainWindow.cc:2646
 msgid "%1 Files (*%2)"
 msgstr "%1 ფაილი (*%2)"
 
-#: src/gui/MainWindow.cc:2690
+#: src/gui/MainWindow.cc:2669
+msgid "Export HTML Viewer"
+msgstr "HTML მნახველის გატანა"
+
+#: src/gui/MainWindow.cc:2670
+msgid "HTML Files (*.html)"
+msgstr "HTML ფაილები (*.html)"
+
+#: src/gui/MainWindow.cc:2686 src/io/export.cc:248
+#, c-format
+msgid "Can't open file \"%1$s\" for export"
+msgstr "გასატანად \"%1$s\"-ის გახსნა შეუძლებელია"
+
+#: src/gui/MainWindow.cc:2737
 msgid "Export CSG File"
 msgstr "CSG ფაილის გატანა"
 
-#: src/gui/MainWindow.cc:2691
+#: src/gui/MainWindow.cc:2738
 msgid "CSG Files (*.csg)"
 msgstr "CSG ფაილები (*.csg)"
 
-#: src/gui/MainWindow.cc:2714
+#: src/gui/MainWindow.cc:2761
 msgid "Export Image"
 msgstr "გამოსახულების გატანა"
 
-#: src/gui/MainWindow.cc:2714
+#: src/gui/MainWindow.cc:2761
 msgid "PNG Files (*.png)"
 msgstr "PNG ფაილები (*.png)"
 
-#: src/gui/MainWindow.cc:3141 src/gui/TabManager.cc:725
+#: src/gui/MainWindow.cc:3189 src/gui/TabManager.cc:725
 #: src/gui/TabManager.cc:776
 msgid "Untitled.scad"
 msgstr "Untitled.scad"
 
-#: src/gui/MainWindow.cc:3740
+#: src/gui/MainWindow.cc:3798
 msgid "Render (F6) to enable measurements"
 msgstr "გაზომვების ჩასართავად გაუშვით რენდერი (F6)"
 
-#: src/gui/MainWindow.cc:3779
+#: src/gui/MainWindow.cc:3837
 msgid "&Editor"
 msgstr "&რედაქტორი"
 
-#: src/gui/MainWindow.cc:3780
+#: src/gui/MainWindow.cc:3838
 msgid "&Console"
 msgstr "&კონსოლი"
 
-#: src/gui/MainWindow.cc:3781
+#: src/gui/MainWindow.cc:3839
 msgid "C&ustomizer"
 msgstr "&მომრგები"
 
-#: src/gui/MainWindow.cc:3782
+#: src/gui/MainWindow.cc:3840
 msgid "Error-&Log"
 msgstr "შეცდომების &ჟურნალი"
 
-#: src/gui/MainWindow.cc:3783
+#: src/gui/MainWindow.cc:3841
 msgid "&Animate"
 msgstr "&ანიმაცია"
 
-#: src/gui/MainWindow.cc:3784
+#: src/gui/MainWindow.cc:3842
 msgid "&Font List"
 msgstr "&ფონტების სია"
 
-#: src/gui/MainWindow.cc:3785
+#: src/gui/MainWindow.cc:3843
 msgid "C&olor List"
 msgstr "ფ&ერების სია"
 
-#: src/gui/MainWindow.cc:3786
+#: src/gui/MainWindow.cc:3844
 msgid "&Viewport-Control"
 msgstr "&ვიუპორტის მართვა"
 
@@ -3291,12 +3308,7 @@ msgstr ""
 msgid "negative distances are not supported"
 msgstr ""
 
-#: src/io/export.cc:243
-#, c-format
-msgid "Can't open file \"%1$s\" for export"
-msgstr "გასატანად \"%1$s\"-ის გახსნა შეუძლებელია"
-
-#: src/io/export.cc:259
+#: src/io/export.cc:265
 #, c-format
 msgid "\"%1$s\" write error. (Disk full?)"
 msgstr "\"%1$s\"-ის ჩაწერის შეცდოა. (დისკი გადაივსო?)"
@@ -3372,6 +3384,9 @@ msgid ""
 "parameters from DXF files. Besides DXF files OpenSCAD can read and create 3D "
 "models in the STL and OFF file formats."
 msgstr ""
+
+#~ msgid "Also here: %1"
+#~ msgstr "ასევე აქ: %1"
 
 #~ msgid "OpenSCAD Font List"
 #~ msgstr "OpenSCAD-ის ფონტების სია"

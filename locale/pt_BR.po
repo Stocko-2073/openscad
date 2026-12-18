@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCAD 2015.03\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-09 09:41-0400\n"
+"POT-Creation-Date: 2026-12-17 12:25-0500\n"
 "PO-Revision-Date: 2025-04-10 09:02-0300\n"
 "Last-Translator: Alexandre Folle de Menezes\n"
 "Language-Team: \n"
@@ -561,7 +561,7 @@ msgstr "Mo&strar"
 
 #: build/OpenSCADLibInternal_autogen/include/ui_ErrorLog.h:101
 #: build/OpenSCADLibInternal_autogen/include/ui_FontList.h:306
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1270
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1278
 msgid "All"
 msgstr "Tudo"
 
@@ -1202,717 +1202,725 @@ msgstr "Informação Detalhada das Bibliotecas e Compilação do OpenSCAD"
 msgid "&OK"
 msgstr "&OK"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:985
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:989
 msgid "&New File"
 msgstr "&Novo Arquivo"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:987
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:991
 msgid "Ctrl+N"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:989
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:993
 msgid "New Window"
 msgstr "Nova Janela"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:990
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:994
 msgid "&Open File"
 msgstr "&Abrir Arquivo"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:992
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:996
 msgid "Ctrl+O"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:994
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:998
 msgid "Open in New Window"
 msgstr "Abrir em Nova Janela"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:995
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:999
 msgid "&Save"
 msgstr "&Salvar"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:997
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1001
 msgid "Ctrl+S"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:999
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1003
 msgid "Save &As..."
 msgstr "S&alvar Como..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1001
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1005
 msgid "Ctrl+Shift+S"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1003
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1007
 msgid "Save a Copy"
 msgstr "Salvar um Cópia"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1004
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1008
 msgid "Save All"
 msgstr "Salvar Tudo"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1005
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1009
 msgid "&Reload"
 msgstr "&Recarregar"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1007
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1011
 msgid "Ctrl+R"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1009
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1013
 msgid "&Quit"
 msgstr "&Sair"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1011
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1015
 msgid "Ctrl+Q"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1013
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1017
 msgid "&Undo"
 msgstr "&Desfazer"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1015
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1019
 msgid "Ctrl+Z"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1017
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1021
 msgid "&Redo"
 msgstr "&Refazer"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1019
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1023
 msgid "Ctrl+Shift+Z"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1022
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1026
 msgid "Ctrl+Y"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1024
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1028
 msgid "Cu&t"
 msgstr "Cor&tar"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1026
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1030
 msgid "Ctrl+X"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1028
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1032
 msgid "&Copy"
 msgstr "&Copiar"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1030
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1034
 msgid "Ctrl+C"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1032
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1036
 msgid "&Paste"
 msgstr "&Colar"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1034
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1038
 msgid "Ctrl+V"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1036
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1040
 msgid "&Indent"
 msgstr "&Indentar"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1038
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1042
 msgid "Ctrl+I"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1040
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1044
 msgid "C&omment"
 msgstr "C&omentar"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1042
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1046
 msgid "Ctrl+D"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1044
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1048
 msgid "Unco&mment"
 msgstr "Desco&mentar"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1046
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1050
 msgid "Ctrl+Shift+D"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1048
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1052
 msgid "Show Next Tab"
 msgstr "Mostrar Próxima Aba"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1050
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1054
 msgid "Ctrl+Tab"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1052
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1056
 msgid "Show Previous Tab"
 msgstr "Mostrar Aba Anterior"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1054
-msgid "Ctrl+Shift+Tab"
-msgstr ""
-
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1056
-#, fuzzy
-msgid "Copy viewport ima&ge"
-msgstr "Copiar &imagem da viewport"
-
 #: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1058
-msgid "Ctrl+Shift+C"
+msgid "Ctrl+Shift+Tab"
 msgstr ""
 
 #: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1060
 #, fuzzy
-msgid "Copy viewport transl&ation"
-msgstr "Copiar &translação da viewport"
+msgid "Copy viewport ima&ge"
+msgstr "Copiar &imagem da viewport"
 
 #: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1062
-msgid "Ctrl+T"
+msgid "Ctrl+Shift+C"
 msgstr ""
 
 #: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1064
 #, fuzzy
+msgid "Copy viewport transl&ation"
+msgstr "Copiar &translação da viewport"
+
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1066
+msgid "Ctrl+T"
+msgstr ""
+
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1068
+#, fuzzy
 msgid "Cop&y viewport rotation"
 msgstr "Copiar &rotação da viewport"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1065
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1069
 #, fuzzy
 msgid "Copy vie&wport distance"
 msgstr "Copiar &distância da viewport"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1066
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1070
 #, fuzzy
 msgid "Copy vie&wport fov"
 msgstr "Copiar fov da vie&wport"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1067
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1071
 msgid "Increase Font &Size"
 msgstr "Au&mentar Tamanho da Fonte"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1069
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1073
 msgid "Ctrl++"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1071
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1075
 msgid "Decrease Font Si&ze"
 msgstr "&Diminuir Tamanho da Fonte"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1073
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1077
 msgid "Ctrl+-"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1075
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1079
 msgid "&Reload and Render"
 msgstr "&Recarregar e Renderizar"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1077
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1081
 msgid "F4"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1079
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1083
 msgid "R&ender"
 msgstr "R&enderizar"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1081
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1085
 msgid "F6"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1083
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1087
 msgid "&3D Print"
 msgstr "&3D Print"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1085
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1089
 msgid "F8"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1087
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1091
 msgid "Measure &Distance"
 msgstr "Medir &Distância"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1089
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1093
 msgid "D"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1091
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1095
 msgid "Measure &Angle"
 msgstr "Medir Â&ngulo"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1093
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1097
 msgid "A"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1095
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1099
 msgid "&Check Validity"
 msgstr "&Validar"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1096
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1100
 msgid "Display A&ST..."
 msgstr "Mostrar A&ST..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1097
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1101
 msgid "Display CSG &Tree..."
 msgstr "Mostrar CSG e Á&rvore..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1098
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1102
 #, fuzzy
 msgid "Export as &STL (binary)..."
 msgstr "Exportar como &STL..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1099
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1103
 #, fuzzy
 msgid "Export as &STL (ascii)..."
 msgstr "Exportar como &STL..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1100
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1104
 msgid "Export as &OBJ..."
 msgstr "Exportar como &OBJ..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1101
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1105
 #, fuzzy
 msgid "Export as &POV..."
 msgstr "Exportar como &OBJ..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1102
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1106
 msgid "Export as &OFF..."
 msgstr "Exportar como &OFF..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1103
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1107
 msgid "Export as &WRL..."
 msgstr "Exportar como &WRL..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1104
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1108
 msgid "Show Edges"
 msgstr "Mostrar Arestas"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1106
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1110
 msgid "Ctrl+1"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1108
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1112
 msgid "Interference Check"
 msgstr "Verificação de Interferência"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1110
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1114
 msgid "Highlight overlapping parts (interference check)"
 msgstr "Realçar partes sobrepostas (verificação de interferência)"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1112
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1116
 msgid "Show Axes"
 msgstr "Mostrar Eixos"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1114
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1118
 msgid "Ctrl+2"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1116
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1120
 msgid "Show Crosshairs"
 msgstr "Mostrar Mira"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1118
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1122
 msgid "Ctrl+3"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1120
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1124
 msgid "Show Scale Markers"
 msgstr "Mostar Marcas de Escala"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1121
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1125
 msgid "&Top"
 msgstr "&Acima"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1123
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1127
 msgid "Ctrl+4"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1125
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1129
 msgid "&Bottom"
 msgstr "A&baixo"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1127
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1131
 msgid "Ctrl+5"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1129
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1133
 msgid "&Left"
 msgstr "Es&querda"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1131
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1135
 msgid "Ctrl+6"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1133
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1137
 msgid "&Right"
 msgstr "Di&reita"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1135
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1139
 msgid "Ctrl+7"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1137
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1141
 msgid "&Front"
 msgstr "&Frente"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1139
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1143
 msgid "Ctrl+8"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1141
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1145
 msgid "Bac&k"
 msgstr "A&trás"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1143
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1147
 msgid "Ctrl+9"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1145
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1149
 msgid "&Diagonal"
 msgstr "&Diagonal"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1147
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1151
 msgid "Ctrl+0"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1149
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1153
 msgid "Ce&nter"
 msgstr "Ce&ntro"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1151
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1155
 msgid "Ctrl+Shift+0"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1153
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1157
 msgid "&Perspective"
 msgstr "&Perspectiva"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1154
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1158
 msgid "&Orthogonal"
 msgstr "&Ortogonal"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1155
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1159
 msgid "&About"
 msgstr "&Sobre"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1156
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1160
 msgid "&Documentation"
 msgstr "&Documentação"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1157
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1161
 msgid "&Offline Documentation"
 msgstr "Documentação &Offline"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1158
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1162
 msgid "&Offline Cheat Sheet"
 msgstr "Folha de Dicas &Offline"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1159
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1163
 msgid "Clear Recent"
 msgstr "Borrar recientes"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1160
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1164
 msgid "Export as &DXF..."
 msgstr "Exportar como &DXF..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1161
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1163
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1165
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1167
 #, fuzzy
 msgid "Revoke Trusted Python Files"
 msgstr "Revogar arquivos Python confiáveis"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1165
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1169
 msgid "&Close"
 msgstr "&Fechar"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1167
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1171
 msgid "Ctrl+W"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1169
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1173
 msgid "&Preferences"
 msgstr "&Preferências"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1170
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1174
 msgid "&Find..."
 msgstr "&Buscar..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1172
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1176
 msgid "Ctrl+F"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1174
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1178
 msgid "Fin&d and Replace..."
 msgstr "Buscar e Su&bstituir..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1176
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1180
 msgid "Ctrl+Alt+F"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1178
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1182
 msgid "Find Ne&xt"
 msgstr "Buscar Pró&ximo"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1180
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1184
 msgid "Ctrl+G"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1182
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1186
 msgid "Find Pre&vious"
 msgstr "Buscar A&nterior"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1184
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1188
 msgid "Ctrl+Shift+G"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1186
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1190
 msgid "Use Se&lection for Find"
 msgstr "Usar Se&leção para Buscar"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1188
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1192
 msgid "Ctrl+E"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1190
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1194
 msgid "Jump to next error"
 msgstr "Saltar para o próximo erro"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1192
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1196
 msgid "Ctrl+Alt+E"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1194
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1198
 msgid "&Flush Caches"
 msgstr "&Esvaziar Caches"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1195
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1199
 msgid "&OpenSCAD Homepage"
 msgstr "Página do &OpenSCAD"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1196
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1200
 msgid "&Automatic Reload and Render"
 msgstr "Recarga e Renderização &Automáticas"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1197
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1201
 msgid "Export as &Image..."
 msgstr "Exportar como &Imagen..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1198
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1202
+msgid "Export as &HTML Viewer..."
+msgstr "Exportar como visualizador &HTML..."
+
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1204
+msgid "Export a page that shows the parts in 3D, to scale, in any browser"
+msgstr "Exporta uma página que mostra as peças em 3D, em escala, em qualquer navegador"
+
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1206
 msgid "Export as &CSG..."
 msgstr "Exportar como &CSG..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1199
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1207
 msgid "&Library info"
 msgstr "Informações de Bib&liotecas"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1200
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1208
 msgid "Show &Library Folder..."
 msgstr "Mostrar Pasta de Bib&liotecas..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1201
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1209
 msgid "Reset View"
 msgstr "Reiniciar Vista"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1202
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1210
 msgid "Export as S&VG..."
 msgstr "Exportar como S&VG..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1203
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1211
 msgid "Export as &AMF..."
 msgstr "Exportar como &AMF..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1204
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1212
 msgid "Export as &3MF..."
 msgstr "Exportar como &3MF..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1205
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1213
 msgid "Zoom In"
 msgstr "Aproximar"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1207
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1215
 msgid "Ctrl+]"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1209
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1217
 msgid "Zoom Out"
 msgstr "Afastar"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1211
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1219
 msgid "Ctrl+["
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1213
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1221
 msgid "View All"
 msgstr "Ver Tudo"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1215
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1223
 msgid "Ctrl+Shift+V"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1217
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1225
 msgid "Conv&ert Tabs to Spaces"
 msgstr "Conv&erter Tabulações em Espaços"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1218
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1226
 msgid "Toggle Bookmark"
 msgstr "Alternar Marcador"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1220
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1228
 msgid "Ctrl+F2"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1222
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1230
 msgid "Jump to next bookmark"
 msgstr "Saltar para o próximo marcador"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1224
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1232
 msgid "F2"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1226
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1234
 msgid "Jump to previous bookmark"
 msgstr "Saltar para o marcador anterior"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1228
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1236
 msgid "Shift+F2"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1230
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1238
 msgid "Hide Editor toolbar"
 msgstr "Ocultar barra de ferramentas do Editor"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1231
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1239
 msgid "U&nindent"
 msgstr "Desinde&ntar"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1233
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1241
 msgid "Ctrl+Shift+I"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1235
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1243
 msgid "&Cheat Sheet"
 msgstr "Folha de Referên&cia"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1236
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1244
 msgid "Export as PDF..."
 msgstr "Exportar como PDF..."
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1237
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1245
 msgid "Hide 3D View toolbar"
 msgstr "Ocultar barra de ferramentas da Vista 3D"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1238
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1246
 #, fuzzy
 msgid "&Next Window\tCtrl+K"
 msgstr "&Próxima Janela"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1239
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1247
 #, fuzzy
 msgid "&Previous Window\tCtrl+H"
 msgstr "Janela &Anterior"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1240
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1248
 msgid "Insert Template"
 msgstr "Inserir Gabarito"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1242
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1250
 msgid "Alt+Ins"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1244
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1252
 msgid "Fold/Unfoll All"
 msgstr "Dobrar/Desdobrar Tudo"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1245
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1253
 msgid "Jump To ..."
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1247
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1255
 msgid "Ctrl+J"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1249
-#: src/gui/MainWindow.cc:1266 src/gui/MainWindow.cc:1273
-#: src/gui/MainWindow.cc:1286 src/gui/MainWindow.cc:1291
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1257
+#: src/gui/MainWindow.cc:1272 src/gui/MainWindow.cc:1279
+#: src/gui/MainWindow.cc:1292 src/gui/MainWindow.cc:1297
 msgid "Create Virtual Environment"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1250
-#: src/gui/MainWindow.cc:1308
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1258
+#: src/gui/MainWindow.cc:1314
 msgid "Select Virtual Environment"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1251
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1259
 #: build/OpenSCADLibInternal_autogen/include/ui_OctoPrintApiKeyDialog.h:107
 msgid "Message"
 msgstr "Mensagem"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1254
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1262
 msgid "&File"
 msgstr "&Arquivo"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1255
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1263
 msgid "Recen&t Files"
 msgstr "Arquivos Recen&tes"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1256
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1264
 msgid "&Examples"
 msgstr "&Exemplos"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1257
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1265
 msgid "E&xport"
 msgstr "E&xportar"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1258
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1266
 msgid "Python"
 msgstr ""
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1259
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1267
 msgid "&Edit"
 msgstr "&Editar"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1260
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1268
 msgid "&Design"
 msgstr "&Design"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1261
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1269
 msgid "&View"
 msgstr "&Vista"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1262
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1270
 msgid "&Help"
 msgstr "&Ajuda"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1263
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1271
 msgid "&Window"
 msgstr "&Janela"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1264
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1272
 msgid "Find"
 msgstr "Buscar"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1265
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1269
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1273
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1277
 msgid "Replace"
 msgstr "Substituir"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1267
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1275
 #, fuzzy
 msgid "Search string"
 msgstr "String de busca"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1268
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1276
 msgid "Replacement string"
 msgstr "String de substituição"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1271
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1279
 msgid "Previous"
 msgstr "Anterior"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1272
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1280
 msgid "Next"
 msgstr "Próximo"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1273
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1281
 msgid "Done"
 msgstr "Pronto"
 
-#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1274
+#: build/OpenSCADLibInternal_autogen/include/ui_MainWindow.h:1282
 msgid "Customizer Widget"
 msgstr "Customizar Widget"
 
@@ -2839,9 +2847,9 @@ msgstr "'%1$s' não é um esquema de cores do usuário."
 msgid "Can't delete '%1$s': %2$s"
 msgstr "Não foi possível excluir '%1$s': %2$s"
 
-#: src/gui/Animate.cc:302 src/gui/MainWindow.cc:2038 src/gui/MainWindow.cc:2075
-#: src/gui/MainWindow.cc:2079 src/gui/MainWindow.cc:2118
-#: src/gui/MainWindow.cc:2326
+#: src/gui/Animate.cc:302 src/gui/MainWindow.cc:2052 src/gui/MainWindow.cc:2089
+#: src/gui/MainWindow.cc:2093 src/gui/MainWindow.cc:2132
+#: src/gui/MainWindow.cc:2330
 msgid "Click to start measuring"
 msgstr "Clique para começar a medir"
 
@@ -3021,25 +3029,25 @@ msgstr "O driver QGAMEPAD é para suporte a gamepad multiplataforma."
 msgid "Toggle Perspective"
 msgstr "Alternar Perspectiva"
 
-#: src/gui/MainWindow.cc:437
+#: src/gui/MainWindow.cc:445
 msgid "Show/Hide Console"
 msgstr "Mostrar/Ocultar Console"
 
-#: src/gui/MainWindow.cc:908
+#: src/gui/MainWindow.cc:916
 msgid "Compile error."
 msgstr "Erro de compilação."
 
-#: src/gui/MainWindow.cc:911
+#: src/gui/MainWindow.cc:919
 msgid "Error while compiling '%1'."
 msgstr "Erro durante a compilação '%1'."
 
-#: src/gui/MainWindow.cc:916
+#: src/gui/MainWindow.cc:924
 msgid "Compilation generated %1 warning."
 msgid_plural "Compilation generated %1 warnings."
 msgstr[0] "A compilação gerou %1 aviso."
 msgstr[1] "A compilação gerou %1 avisos."
 
-#: src/gui/MainWindow.cc:929
+#: src/gui/MainWindow.cc:937
 msgid ""
 " For details see the <a href=\"#errorlog\">error log</a> and <a "
 "href=\"#console\">console window</a>."
@@ -3047,11 +3055,11 @@ msgstr ""
 " Para mais detalhes veja o <a href=\"#errorlog\">log de erros</a> e a <a "
 "href=\"#console\">janela do console</a>."
 
-#: src/gui/MainWindow.cc:1251
+#: src/gui/MainWindow.cc:1257
 msgid "Trusted Files"
 msgstr "Arquivos Confiáveis"
 
-#: src/gui/MainWindow.cc:1648
+#: src/gui/MainWindow.cc:1654
 #, fuzzy
 msgid ""
 "Python files can potentially contain harmful stuff.\n"
@@ -3060,11 +3068,11 @@ msgstr ""
 "Arquivos Python podem potencialmente conter coisas prejudiciais.\n"
 "Você confia nesse arquivo?\n"
 
-#: src/gui/MainWindow.cc:1756
+#: src/gui/MainWindow.cc:1762
 msgid "Application"
 msgstr "Aplicação"
 
-#: src/gui/MainWindow.cc:1757
+#: src/gui/MainWindow.cc:1763
 msgid ""
 "The document has been modified.\n"
 "Do you really want to reload the file?"
@@ -3072,81 +3080,90 @@ msgstr ""
 "O documento foi modificado.\n"
 "Deseja realmente recarregar o arquivo?"
 
-#: src/gui/MainWindow.cc:2040
+#: src/gui/MainWindow.cc:2054
 msgid "No top level geometry; render something to enable measurements"
 msgstr ""
 "Nenhuma geometria de nível superior; renderize algo para habilitar as medidas"
 
-#: src/gui/MainWindow.cc:2080
+#: src/gui/MainWindow.cc:2094
 msgid "Click to cancel measurement"
 msgstr "Clique para cancelar a medição"
 
-#: src/gui/MainWindow.cc:2245
-msgid "Also here: %1"
-msgstr "Também aqui: %1"
-
-#: src/gui/MainWindow.cc:2641
+#: src/gui/MainWindow.cc:2645
 msgid "Export %1 File"
 msgstr "Exportar o arquivo %1"
 
-#: src/gui/MainWindow.cc:2642
+#: src/gui/MainWindow.cc:2646
 msgid "%1 Files (*%2)"
 msgstr "%1 Arquivos (*%2)"
 
-#: src/gui/MainWindow.cc:2690
+#: src/gui/MainWindow.cc:2669
+msgid "Export HTML Viewer"
+msgstr "Exportar um visualizador HTML"
+
+#: src/gui/MainWindow.cc:2670
+msgid "HTML Files (*.html)"
+msgstr "Arquivos HTML (*.html)"
+
+#: src/gui/MainWindow.cc:2686 src/io/export.cc:248
+#, c-format
+msgid "Can't open file \"%1$s\" for export"
+msgstr ""
+
+#: src/gui/MainWindow.cc:2737
 msgid "Export CSG File"
 msgstr "Exportar arquivo CSG"
 
-#: src/gui/MainWindow.cc:2691
+#: src/gui/MainWindow.cc:2738
 msgid "CSG Files (*.csg)"
 msgstr "Arquivos CSG (*.csg)"
 
-#: src/gui/MainWindow.cc:2714
+#: src/gui/MainWindow.cc:2761
 msgid "Export Image"
 msgstr "Exportar una imagen"
 
-#: src/gui/MainWindow.cc:2714
+#: src/gui/MainWindow.cc:2761
 msgid "PNG Files (*.png)"
 msgstr "Arquivos PNG (*.png)"
 
-#: src/gui/MainWindow.cc:3141 src/gui/TabManager.cc:725
+#: src/gui/MainWindow.cc:3189 src/gui/TabManager.cc:725
 #: src/gui/TabManager.cc:776
 msgid "Untitled.scad"
 msgstr "Semtitulo.scad"
 
-#: src/gui/MainWindow.cc:3740
+#: src/gui/MainWindow.cc:3798
 msgid "Render (F6) to enable measurements"
 msgstr "Renderize (F6) para habilitar as medidas"
 
-#: src/gui/MainWindow.cc:3779
+#: src/gui/MainWindow.cc:3837
 msgid "&Editor"
 msgstr "&Editor"
 
-#: src/gui/MainWindow.cc:3780
+#: src/gui/MainWindow.cc:3838
 msgid "&Console"
 msgstr "&Console"
 
-#: src/gui/MainWindow.cc:3781
+#: src/gui/MainWindow.cc:3839
 msgid "C&ustomizer"
 msgstr "C&ustomizador"
 
-#: src/gui/MainWindow.cc:3782
+#: src/gui/MainWindow.cc:3840
 msgid "Error-&Log"
 msgstr "&Log de Erros"
 
-#: src/gui/MainWindow.cc:3783
+#: src/gui/MainWindow.cc:3841
 msgid "&Animate"
 msgstr "&Animar"
 
-#: src/gui/MainWindow.cc:3784
+#: src/gui/MainWindow.cc:3842
 msgid "&Font List"
 msgstr "Lista de &Fontes"
 
-#: src/gui/MainWindow.cc:3785
+#: src/gui/MainWindow.cc:3843
 msgid "C&olor List"
 msgstr "Lista de C&ores"
 
-#: src/gui/MainWindow.cc:3786
+#: src/gui/MainWindow.cc:3844
 msgid "&Viewport-Control"
 msgstr "Controle da &Viewport"
 
@@ -3326,12 +3343,7 @@ msgstr "valores extremos podem levar a comportamentos estranhos"
 msgid "negative distances are not supported"
 msgstr "distâncias negativas não são suportadas"
 
-#: src/io/export.cc:243
-#, c-format
-msgid "Can't open file \"%1$s\" for export"
-msgstr ""
-
-#: src/io/export.cc:259
+#: src/io/export.cc:265
 #, c-format
 msgid "\"%1$s\" write error. (Disk full?)"
 msgstr ""
@@ -3416,6 +3428,9 @@ msgstr ""
 "usados ​​arquivos DXF do Autocad. Além dos caminhos 2D para extrusão, também é "
 "possível ler parâmetros de projeto de arquivos DXF. Além dos arquivos DXF, o "
 "OpenSCAD pode ler e criar modelos 3D nos formatos de arquivo STL e OFF."
+
+#~ msgid "Also here: %1"
+#~ msgstr "Também aqui: %1"
 
 #~ msgid "OpenSCAD Font List"
 #~ msgstr "Lista de Fontes do OpenSCAD"
