@@ -883,7 +883,7 @@ int openscad_main(int argc, char **argv)
   parser_init();
 
   // stderr, not LOG(): kept out of .echo exports and stdout reports, and never silenced by --quiet.
-  std::cerr << "OpenSCAD for AI Agents, by Stocko.  See --help for additional AI friendly tools\n"
+  std::cerr << openscad_startupmessage << '\n'
             << BOSL2Library::describe() << std::endl;
 
 #ifdef ENABLE_PYTHON

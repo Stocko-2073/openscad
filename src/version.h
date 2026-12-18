@@ -28,6 +28,8 @@
 
 #include <string>
 
+extern const std::string openscad_startupmessage;
+
 // Version number without any patch level indicator
 extern const std::string openscad_shortversionnumber;
 

@@ -101,6 +101,7 @@
 #include <vector>
 
 #include "core/AST.h"
+#include "core/BOSL2Library.h"
 #include "core/BuiltinContext.h"
 #include "core/Builtins.h"
 #include "core/Context.h"
@@ -3608,6 +3609,8 @@ void MainWindow::setupConsole()
   consoleOutputRaw(
     QString("<b>OpenSCAD %1</b>").arg(QString::fromStdString(std::string(openscad_versionnumber))));
   consoleOutputRaw(QString("<a href=\"https://www.openscad.org/\">https://www.openscad.org/</a><br>"));
+  consoleOutputRaw(QString::fromStdString(openscad_startupmessage).toHtmlEscaped());
+  consoleOutputRaw(QString::fromStdString(BOSL2Library::describe()).toHtmlEscaped());
   consoleOutputRaw(
     QString("<p>Copyright (C) 2009-2026 The OpenSCAD Developers</p>"
             "<p>This program is free software; you can redistribute it and/or modify "

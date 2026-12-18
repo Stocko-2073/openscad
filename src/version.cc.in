@@ -1,5 +1,8 @@
 #include "version.h"
 
+const std::string openscad_startupmessage =
+  "OpenSCAD for AI Agents, by Stocko.  See --help for additional AI friendly tools";
+
 const std::string openscad_shortversionnumber = "@OPENSCAD_SHORTVERSION@";
 const std::string openscad_versionnumber = "@OPENSCAD_VERSION@";
 const bool openscad_has_commit = @OPENSCAD_HAS_COMMIT@;
