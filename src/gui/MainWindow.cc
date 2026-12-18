@@ -85,6 +85,7 @@
 #include <boost/range/adaptor/reversed.hpp>
 #include <boost/version.hpp>
 #include <cassert>
+#include <cerrno>
 #include <cstring>
 #include <deque>
 #include <exception>
@@ -97,6 +98,7 @@
 #include <optional>
 #include <sstream>
 #include <string>
+#include <system_error>
 #include <utility>
 #include <vector>
 
@@ -172,6 +174,7 @@
 #include "geometry/InterferenceCheck.h"
 #include "geometry/manifold/ManifoldGeometry.h"
 #include "geometry/manifold/manifoldutils.h"
+#include "io/export_html.h"
 #endif  // ENABLE_MANIFOLD
 #ifdef OPENSCAD_UPDATER
 #include "gui/AutoUpdater.h"
@@ -1929,6 +1932,7 @@ void MainWindow::cgalRender()
 {
   rootGeom.reset();
   this->pickOverlays.clear();
+  this->renderedModel = {};
   resetPickMemo();
   if (!this->rootFile || !this->rootNode) {
     this->geomRenderer = nullptr;
@@ -1952,6 +1956,12 @@ void MainWindow::cgalRender()
 #else
   const bool checkInterference = false;
 #endif
+  this->renderedModel.root = this->rootNode;
+  this->renderedModel.documentPath = this->tree.getDocumentPath();
+  this->renderedModel.title = renderedEditor->filepath.isEmpty()
+                                ? "Untitled.scad"
+                                : QFileInfo(renderedEditor->filepath).fileName().toStdString();
+  this->renderedModel.time = this->animateWidget->getAnimTval();
   this->cgalworker->start(this->tree, checkInterference, this->pickWholeGeometry);
 }
 
@@ -2008,6 +2018,7 @@ void MainWindow::actionRenderDone(const std::shared_ptr<const RenderResult>& res
 #endif
   progress_report_fin();
 #ifdef ENABLE_MANIFOLD
+  this->renderedModel.interference = result->interference;
   if (result->interference) {
     renderStatistic.addPhaseTime(RenderStatistic::PHASE_INTERFERENCE, result->interferenceTime);
     interference::logReport(*result->interference, this->tree);
@@ -2645,6 +2656,49 @@ void MainWindow::actionExport(unsigned int dim, ExportInfo& exportInfo)
   if (exportResult) fileExportedMessage(type_name, exportFilename);
 }
 
+// The parts of the last render, its # and % overlays and its overlaps, seen from the current view.
+void MainWindow::actionExportViewer()
+{
+#ifdef ENABLE_MANIFOLD
+  if (GuiLocker::isLocked()) return;
+  const GuiLocker lock;
+  auto guard = scopedSetCurrentOutput();
+  if (!canExport(rootGeom ? rootGeom->getDimension() : 3)) return;
+
+  const QString suffix = "html";
+  const auto filename = QFileDialog::getSaveFileName(this, _("Export HTML Viewer"), exportPath(suffix),
+                                                     _("HTML Files (*.html)"));
+  auto guard2 = scopedSetCurrentOutput();
+  if (filename.isEmpty()) return;
+  this->exportPaths[suffix] = filename;
+
+  const auto& model = this->renderedModel;
+  html::Info info;
+  info.title = model.title;
+  info.time = model.time;
+  try {
+    const Tree tree(model.root, model.documentPath);
+    GeometryEvaluator evaluator(tree);
+    const auto parts = html::collectParts(tree, evaluator);
+    std::ofstream out(std::filesystem::u8path(filename.toStdString()));
+    if (!out.is_open()) {
+      const std::error_code error(errno, std::generic_category());
+      LOG(std::string(_("Can't open file \"%1$s\" for export")) + ": %2$s", filename.toStdString(),
+          PlatformUtils::describeAccessError(error));
+      return;
+    }
+    if (html::exportViewer(parts, this->pickOverlays, model.interference.get(), tree, qglview->cam,
+                           info, out)) {
+      fileExportedMessage("HTML", filename);
+    }
+  } catch (const std::exception& e) {
+    LOG(message_group::Error, "HTML export failed: %1$s", e.what());
+  }
+#else
+  LOG(message_group::UI_Error, "HTML export requires the Manifold backend.");
+#endif
+}
+
 void MainWindow::actionExportFileFormat(int fmt)
 {
   const auto format = static_cast<FileFormat>(fmt);
@@ -2724,6 +2778,7 @@ void MainWindow::actionExportFileFormat(int fmt)
     exportInfo.optionsSvg = std::make_shared<ExportSvgOptions>(exportSvgDialog.getOptions());
     actionExport(2, exportInfo);
   } break;
+  case FileFormat::HTML: actionExportViewer(); break;
   default: actionExport(fileformat::is3D(format) ? 3 : fileformat::is2D(format) ? 2 : 0, exportInfo);
   }
 }
@@ -3150,6 +3205,7 @@ void MainWindow::onTabManagerAboutToCloseEditor(EditorInterface *closingEditor)
     this->geomRenderer = nullptr;
     this->rootGeom.reset();
     this->pickOverlays.clear();
+    this->renderedModel = {};
 
     // Remove previous CSG tree
     this->absoluteRootNode.reset();
@@ -3916,6 +3972,7 @@ void MainWindow::setupMenusAndActions()
   exportMap[FileFormat::PDF] = this->fileActionExportPDF;
   exportMap[FileFormat::CSG] = this->fileActionExportCSG;
   exportMap[FileFormat::PNG] = this->fileActionExportImage;
+  exportMap[FileFormat::HTML] = this->fileActionExportHTML;
 
   for (auto& [format, action] : exportMap) {
     connect(action, &QAction::triggered, this->exportFormatMapper, QOverload<>::of(&QSignalMapper::map));
@@ -3924,6 +3981,9 @@ void MainWindow::setupMenusAndActions()
 
 #ifndef ENABLE_LIB3MF
   this->fileActionExport3MF->setVisible(false);
+#endif
+#ifndef ENABLE_MANIFOLD
+  this->fileActionExportHTML->setVisible(false);
 #endif
 
   //

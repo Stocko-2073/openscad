@@ -1128,8 +1128,19 @@ set(CGAL_SOURCES
   src/io/import_nef.cc
   )
 
+add_custom_command(
+  OUTPUT ${CMAKE_BINARY_DIR}/viewer_template.cc
+  COMMAND ${CMAKE_COMMAND} -DINPUT=${CMAKE_SOURCE_DIR}/resources/viewer/viewer.html
+          -DOUTPUT=${CMAKE_BINARY_DIR}/viewer_template.cc -DSYMBOL=openscad_viewer_template
+          -P ${CMAKE_SOURCE_DIR}/cmake/EmbedFile.cmake
+  DEPENDS ${CMAKE_SOURCE_DIR}/resources/viewer/viewer.html ${CMAKE_SOURCE_DIR}/cmake/EmbedFile.cmake
+  COMMENT "Embedding the HTML viewer"
+  VERBATIM)
+
 set(MANIFOLD_SOURCES
   src/geometry/InterferenceCheck.cc
+  src/io/export_html.cc
+  ${CMAKE_BINARY_DIR}/viewer_template.cc
   src/geometry/manifold/ManifoldGeometry.cc
   src/geometry/manifold/manifoldutils.cc
   src/geometry/manifold/manifold-applyops.cc

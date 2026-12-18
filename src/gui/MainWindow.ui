@@ -240,6 +240,7 @@
      <addaction name="fileActionExportPDF"/>
      <addaction name="separator"/>
      <addaction name="fileActionExportImage"/>
+     <addaction name="fileActionExportHTML"/>
     </widget>
     <widget class="QMenu" name="menuPython">
      <property name="title">
@@ -1389,6 +1390,14 @@
    </property>
    <property name="text">
     <string>Export as &amp;Image...</string>
+   </property>
+  </action>
+  <action name="fileActionExportHTML">
+   <property name="text">
+    <string>Export as &amp;HTML Viewer...</string>
+   </property>
+   <property name="toolTip">
+    <string>Export a page that shows the parts in 3D, to scale, in any browser</string>
    </property>
   </action>
   <action name="fileActionExportCSG">

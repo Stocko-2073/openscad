@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="OpenSCAD">
+<title>OpenSCAD 3D view</title>
+<style>
+:root {
+  --bg: rgba(255, 255, 255, 0.93);
+  --fg: #1f2328;
+  --muted: #59636e;
+  --line: rgba(31, 35, 40, 0.14);
+  --hover: rgba(31, 35, 40, 0.07);
+  --accent: #0969da;
+  --bad: #cf222e;
+  --good: #1a7f37;
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+body.dark {
+  --bg: rgba(22, 27, 34, 0.93);
+  --fg: #e6edf3;
+  --muted: #9198a1;
+  --line: rgba(240, 246, 252, 0.16);
+  --hover: rgba(240, 246, 252, 0.09);
+  --accent: #4493f8;
+  --bad: #f85149;
+  --good: #3fb950;
+}
+html, body { margin: 0; height: 100%; overflow: hidden; color: var(--fg); background: #888; }
+#view { position: absolute; inset: 0; }
+#view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#labels { pointer-events: none; }
+#gl { touch-action: none; outline: none; cursor: grab; }
+#gl.dragging { cursor: grabbing; }
+#gl.measuring { cursor: crosshair; }
+.box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+#top { position: absolute; left: 12px; top: 12px; right: 352px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; pointer-events: none; }
+#top > * { pointer-events: auto; }
+#title { padding: 7px 12px; max-width: 100%; box-sizing: border-box; }
+#title h1 { font-size: 15px; margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+#title .meta { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+#toolbar { display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; }
+#toolbar .sep { width: 1px; background: var(--line); margin: 3px 4px; }
+button {
+  font: inherit; color: inherit; background: transparent;
+  border: 1px solid transparent; border-radius: 6px; padding: 2px 8px; cursor: pointer;
+}
+button:hover { background: var(--hover); }
+button.on { background: var(--accent); color: #fff; }
+button.small { padding: 0 5px; font-size: 12px; color: var(--muted); }
+button.small:hover { color: var(--fg); }
+#panel { position: absolute; right: 12px; top: 12px; bottom: 46px; width: 324px; overflow: auto; padding: 4px 0; box-sizing: border-box; }
+#panel.hidden { display: none; }
+#showPanel { position: absolute; right: 12px; top: 12px; display: none; }
+#panel.hidden ~ #showPanel { display: block; }
+section { padding: 6px 12px 8px; border-top: 1px solid var(--line); }
+section:first-of-type { border-top: none; }
+section h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 2px 0 6px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+section h2 .grow { flex: 1; }
+.row { display: grid; grid-template-columns: 18px 14px 1fr auto; gap: 2px 6px; align-items: center; padding: 3px 4px; border-radius: 6px; cursor: default; }
+.row:hover { background: var(--hover); }
+.row.selected { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.row.off .name, .row.off .sub { opacity: 0.5; }
+.row input { margin: 0; }
+.row .swatch { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--line); box-sizing: border-box; }
+.row .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .name b { font-weight: 600; margin-right: 4px; }
+.row .sub { grid-column: 3 / 5; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.row .detail { grid-column: 1 / 5; color: var(--muted); font-size: 12px; padding: 2px 0 2px 38px; overflow-wrap: anywhere; display: none; }
+.row.selected .detail { display: block; }
+.note { color: var(--muted); font-size: 12px; }
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+.badge { display: inline-block; min-width: 14px; text-align: center; font-weight: 700; }
+code { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+#status { position: absolute; left: 12px; right: 12px; bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 3px 4px 3px 10px; font-size: 12px; }
+#hover { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#camera { display: flex; align-items: center; gap: 4px; color: var(--muted); white-space: nowrap; }
+#tooltip { position: absolute; pointer-events: none; padding: 4px 8px; font-size: 12px; display: none; white-space: pre; z-index: 5; }
+#help { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 14px 18px; display: none; z-index: 6; max-width: 90%; }
+#help table { border-collapse: collapse; }
+#help td { padding: 2px 10px 2px 0; vertical-align: top; }
+#help td:first-child { color: var(--muted); white-space: nowrap; }
+#fatal { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 16px 20px; display: none; max-width: 80%; }
+@media (max-width: 760px) {
+  #top { right: 12px; }
+  #panel { display: none; }
+}
+</style>
+</head>
+<body>
+<div id="view">
+  <canvas id="gl" tabindex="0"></canvas>
+  <canvas id="labels"></canvas>
+</div>
+<div id="top">
+  <div id="title" class="box"><h1 id="name"></h1><div class="meta" id="meta"></div><div class="meta" id="size"></div></div>
+  <div id="toolbar" class="box">
+    <button data-act="fit" title="Fit everything in view (F)">Fit</button>
+    <button data-act="reset" title="Back to the view the page opened with (R)">Reset</button>
+    <span class="sep"></span>
+    <button data-view="top" title="Top (1)">Top</button>
+    <button data-view="bottom" title="Bottom (2)">Bottom</button>
+    <button data-view="left" title="Left (3)">Left</button>
+    <button data-view="right" title="Right (4)">Right</button>
+    <button data-view="front" title="Front (5)">Front</button>
+    <button data-view="back" title="Back (6)">Back</button>
+    <button data-view="diagonal" title="Diagonal (7)">Diagonal</button>
+    <span class="sep"></span>
+    <button data-toggle="ortho" title="Orthographic projection: sizes stay true at any depth (O)">Ortho</button>
+    <button data-toggle="edges" title="Show edges (E)">Edges</button>
+    <button data-toggle="axes" title="Axes with mm scale markers (A)">Axes</button>
+    <button data-toggle="grid" title="Grid on the XY plane, in mm (G)">Grid</button>
+    <button data-toggle="xray" title="See through the parts that aren't selected (X)">X-ray</button>
+    <button data-toggle="measure" title="Click two points to measure the distance between them (M)">Measure</button>
+    <span class="sep"></span>
+    <button data-act="help" title="Mouse and keyboard (?)">?</button>
+  </div>
+</div>
+<div id="panel" class="box"></div>
+<button id="showPanel" class="box" title="Show the parts list">Parts</button>
+<div id="status" class="box"><div id="hover"></div><div id="camera"><code id="cameraText"></code><button class="small" id="copyCamera" title="Copy as an openscad --camera option, to render the same view to PNG">Copy</button></div></div>
+<div id="tooltip" class="box"></div>
+<div id="help" class="box">
+  <table>
+    <tr><td>Drag</td><td>Rotate (Shift: pitch and roll)</td></tr>
+    <tr><td>Right-drag, Ctrl/Alt-drag</td><td>Pan</td></tr>
+    <tr><td>Middle-drag</td><td>Move forward and back</td></tr>
+    <tr><td>Scroll, pinch, Shift-right-drag</td><td>Zoom toward the cursor (Shift-scroll: field of view)</td></tr>
+    <tr><td>Click</td><td>Select a part (Shift or ⌘: add to the selection)</td></tr>
+    <tr><td>Double-click</td><td>Turn around the point clicked</td></tr>
+    <tr><td>M, then two clicks</td><td>Measure; snaps to corners near the cursor</td></tr>
+    <tr><td>1 – 7</td><td>Top, bottom, left, right, front, back, diagonal</td></tr>
+    <tr><td>F, R, O</td><td>Fit, reset, orthographic</td></tr>
+    <tr><td>E, A, G, X</td><td>Edges, axes, grid, X-ray</td></tr>
+    <tr><td>Esc</td><td>Clear the measurements and the selection</td></tr>
+  </table>
+  <p class="note">Lengths are in model units, which OpenSCAD takes as millimetres. In perspective the scale bar holds at the pivot; Ortho makes it hold everywhere.</p>
+</div>
+<div id="fatal" class="box"></div>
+<!-- OPENSCAD_SCENE -->
+<script>
+(() => {
+'use strict';
+
+const $ = (id) => document.getElementById(id);
+
+function fatal(text) {
+  const box = $('fatal');
+  box.textContent = text;
+  box.style.display = 'block';
+  for (const id of ['top', 'panel', 'status']) $(id).style.display = 'none';
+}
+
+const sceneElement = $('openscad-scene');
+if (!sceneElement) {
+  fatal('This page holds no model. Write one with: openscad model.scad -o model.html');
+  return;
+}
+const scene = JSON.parse(sceneElement.textContent);
+sceneElement.remove();
+
+const canvas = $('gl');
+const labels = $('labels');
+const gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
+if (!gl) {
+  fatal('This page needs WebGL 2, which this browser does not offer.');
+  return;
+}
+const ctx2d = labels.getContext('2d');
+
+// ---------------------------------------------------------------- math
+
+const DEG = Math.PI / 180;
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const wrap = (a) => ((a % 360) + 360) % 360;
+
+function identity() {
+  const m = new Float32Array(16);
+  m[0] = m[5] = m[10] = m[15] = 1;
+  return m;
+}
+function mul(a, b) {
+  const o = new Float32Array(16);
+  for (let c = 0; c < 4; c++) {
+    for (let r = 0; r < 4; r++) {
+      o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+    }
+  }
+  return o;
+}
+function rotation(axis, deg) {
+  const m = identity();
+  const c = Math.cos(deg * DEG), s = Math.sin(deg * DEG);
+  if (axis === 0) { m[5] = c; m[6] = s; m[9] = -s; m[10] = c; }
+  if (axis === 1) { m[0] = c; m[2] = -s; m[8] = s; m[10] = c; }
+  if (axis === 2) { m[0] = c; m[1] = s; m[4] = -s; m[5] = c; }
+  return m;
+}
+function translation(t) {
+  const m = identity();
+  m[12] = t[0]; m[13] = t[1]; m[14] = t[2];
+  return m;
+}
+function perspective(fovy, aspect, near, far) {
+  const f = 1 / Math.tan(fovy / 2);
+  const m = new Float32Array(16);
+  m[0] = f / aspect; m[5] = f;
+  m[10] = (far + near) / (near - far); m[11] = -1;
+  m[14] = (2 * far * near) / (near - far);
+  return m;
+}
+function ortho(l, r, b, t, n, f) {
+  const m = identity();
+  m[0] = 2 / (r - l); m[5] = 2 / (t - b); m[10] = -2 / (f - n);
+  m[12] = -(r + l) / (r - l); m[13] = -(t + b) / (t - b); m[14] = -(f + n) / (f - n);
+  return m;
+}
+function invert(m) {
+  const [a00, a01, a02, a03, a10, a11, a12, a13, a20, a21, a22, a23, a30, a31, a32, a33] = m;
+  const b00 = a00 * a11 - a01 * a10, b01 = a00 * a12 - a02 * a10, b02 = a00 * a13 - a03 * a10;
+  const b03 = a01 * a12 - a02 * a11, b04 = a01 * a13 - a03 * a11, b05 = a02 * a13 - a03 * a12;
+  const b06 = a20 * a31 - a21 * a30, b07 = a20 * a32 - a22 * a30, b08 = a20 * a33 - a23 * a30;
+  const b09 = a21 * a32 - a22 * a31, b10 = a21 * a33 - a23 * a31, b11 = a22 * a33 - a23 * a32;
+  const det = b00 * b11 - b01 * b10 + b02 * b09 + b03 * b08 - b04 * b07 + b05 * b06;
+  if (!det) return identity();
+  const d = 1 / det;
+  return new Float32Array([
+    (a11 * b11 - a12 * b10 + a13 * b09) * d, (a02 * b10 - a01 * b11 - a03 * b09) * d,
+    (a31 * b05 - a32 * b04 + a33 * b03) * d, (a22 * b04 - a21 * b05 - a23 * b03) * d,
+    (a12 * b08 - a10 * b11 - a13 * b07) * d, (a00 * b11 - a02 * b08 + a03 * b07) * d,
+    (a32 * b02 - a30 * b05 - a33 * b01) * d, (a20 * b05 - a22 * b02 + a23 * b01) * d,
+    (a10 * b10 - a11 * b08 + a13 * b06) * d, (a01 * b08 - a00 * b10 - a03 * b06) * d,
+    (a30 * b04 - a31 * b02 + a33 * b00) * d, (a21 * b02 - a20 * b04 - a23 * b00) * d,
+    (a11 * b07 - a10 * b09 - a12 * b06) * d, (a00 * b09 - a01 * b07 + a02 * b06) * d,
+    (a31 * b01 - a30 * b03 - a32 * b00) * d, (a20 * b03 - a21 * b01 + a22 * b00) * d,
+  ]);
+}
+function apply(m, p, w = 1) {
+  return [
+    m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12] * w,
+    m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13] * w,
+    m[2] * p[0] + m[6] * p[1] + m[10] * p[2] + m[14] * w,
+    m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15] * w,
+  ];
+}
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const length = (a) => Math.hypot(a[0], a[1], a[2]);
+const normalize = (a) => { const l = length(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+
+// ---------------------------------------------------------------- formatting
+
+function trimmed(v, digits = 2) {
+  if (!isFinite(v)) return '–';
+  let s = v.toFixed(digits);
+  if (s.includes('.')) s = s.replace(/0+$/, '').replace(/\.$/, '');
+  return s === '-0' ? '0' : s;
+}
+const lengthText = (v) => v.toFixed(Math.abs(v) < 10 ? 3 : 2);
+const pointText = (p) => `x ${trimmed(p[0])}  y ${trimmed(p[1])}  z ${trimmed(p[2])}`;
+function sizeOf(bbox) {
+  return bbox ? sub(bbox.max, bbox.min) : null;
+}
+function sizeText(bbox) {
+  const s = sizeOf(bbox);
+  return s ? `${trimmed(s[0])} × ${trimmed(s[1])} × ${trimmed(s[2])} mm` : '';
+}
+function locationText(loc) {
+  return loc ? `${loc.file}:${loc.line}` : '';
+}
+function cssColor(c, alpha = true) {
+  const v = (x) => Math.round(clamp(x, 0, 1) * 255);
+  return alpha ? `rgba(${v(c[0])}, ${v(c[1])}, ${v(c[2])}, ${c[3]})` : `rgb(${v(c[0])}, ${v(c[1])}, ${v(c[2])})`;
+}
+function el(tag, className, text) {
+  const e = document.createElement(tag);
+  if (className) e.className = className;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+// ---------------------------------------------------------------- scene data
+
+function blob(id, Type) {
+  const node = $('openscad-blob-' + id);
+  const text = node.textContent.trim();
+  node.remove();
+  let bytes;
+  if (Uint8Array.fromBase64) {
+    bytes = Uint8Array.fromBase64(text);
+  } else {
+    const bin = atob(text);
+    bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  }
+  return new Type(bytes.buffer, bytes.byteOffset, bytes.byteLength / Type.BYTES_PER_ELEMENT);
+}
+
+const meshes = scene.meshes.map((m) => {
+  const mesh = {
+    positions: blob(m.positions, Float32Array),
+    indices: blob(m.indices, m.indexBits === 16 ? Uint16Array : Uint32Array),
+    triColors: m.triColors === undefined ? null : blob(m.triColors, Uint16Array),
+    palette: m.palette,
+    bbox: m.bbox,
+  };
+  mesh.triCount = mesh.indices.length / 3;
+  return mesh;
+});
+
+const pose = scene.poses[0];
+const parts = new Map(scene.parts.map((p) => [p.number, { ...p, visible: true, item: null }]));
+const colors = scene.colors;
+const creaseAngle = scene.creaseAngle ?? 30;
+const backgroundLuma = 0.2126 * colors.background[0] + 0.7152 * colors.background[1] + 0.0722 * colors.background[2];
+if (backgroundLuma < 0.45) document.body.classList.add('dark');
+
+// Everything drawn: parts, # and % overlays, and the overlaps of colliding parts.
+const items = [];
+for (const entry of pose.parts) {
+  const item = { kind: 'part', part: entry.part, mesh: meshes[entry.mesh], visible: true };
+  parts.get(entry.part).item = item;
+  items.push(item);
+}
+pose.overlays.forEach((o, i) => items.push({ kind: o.kind, overlay: i, info: o, mesh: meshes[o.mesh], visible: true }));
+pose.collisions.forEach((c, i) => {
+  if (c.mesh !== undefined) items.push({ kind: 'overlap', collision: i, info: c, mesh: meshes[c.mesh], visible: true });
+});
+items.forEach((item, i) => { item.id = i; });
+
+function unionBox(boxes) {
+  let min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+  for (const b of boxes) {
+    if (!b) continue;
+    for (let k = 0; k < 3; k++) {
+      min[k] = Math.min(min[k], b.min[k]);
+      max[k] = Math.max(max[k], b.max[k]);
+    }
+  }
+  return min[0] <= max[0] ? { min, max } : null;
+}
+const center = (b) => [(b.min[0] + b.max[0]) / 2, (b.min[1] + b.max[1]) / 2, (b.min[2] + b.max[2]) / 2];
+const sceneBox = unionBox(items.filter((i) => i.kind !== 'overlap').map((i) => i.mesh.bbox));
+
+// ---------------------------------------------------------------- GL programs
+
+const FACE_VS = `#version 300 es
+layout(location = 0) in vec3 aPos;
+layout(location = 1) in vec4 aColor;
+uniform mat4 uMVP;
+uniform mat4 uMV;
+out vec3 vEye;
+out vec4 vColor;
+void main() {
+  vEye = (uMV * vec4(aPos, 1.0)).xyz;
+  vColor = aColor;
+  gl_Position = uMVP * vec4(aPos, 1.0);
+}`;
+// Lit as the 3D view lights its faces (shaders/ViewEdges.vert).
+const FACE_FS = `#version 300 es
+precision highp float;
+in vec3 vEye;
+in vec4 vColor;
+uniform float uAlpha;
+uniform vec4 uTint;
+out vec4 outColor;
+void main() {
+  vec3 n = normalize(cross(dFdx(vEye), dFdy(vEye)));
+  float shading = 0.2 + abs(dot(n, normalize(vec3(-1.0, 1.0, 1.0))));
+  vec3 rgb = mix(vColor.rgb, uTint.rgb, uTint.a) * shading;
+  outColor = vec4(min(rgb, vec3(1.0)), vColor.a * uAlpha);
+}`;
+const LINE_VS = `#version 300 es
+layout(location = 0) in vec4 aPos;
+layout(location = 1) in vec4 aColor;
+uniform mat4 uMVP;
+out vec4 vColor;
+out vec3 vWorld;
+void main() {
+  vColor = aColor;
+  vWorld = aPos.xyz;
+  gl_Position = uMVP * aPos;
+}`;
+const LINE_FS = `#version 300 es
+precision highp float;
+in vec4 vColor;
+in vec3 vWorld;
+uniform vec4 uFade;
+out vec4 outColor;
+void main() {
+  float f = uFade.w > 0.0 ? 1.0 - smoothstep(0.45 * uFade.w, uFade.w, distance(vWorld, uFade.xyz)) : 1.0;
+  outColor = vec4(vColor.rgb, vColor.a * f);
+}`;
+
+function program(vsText, fsText) {
+  const shader = (type, text) => {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, text);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  };
+  const p = gl.createProgram();
+  gl.attachShader(p, shader(gl.VERTEX_SHADER, vsText));
+  gl.attachShader(p, shader(gl.FRAGMENT_SHADER, fsText));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  const uniforms = {};
+  for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) {
+    const name = gl.getActiveUniform(p, i).name;
+    uniforms[name] = gl.getUniformLocation(p, name);
+  }
+  return { p, u: uniforms };
+}
+const faceProgram = program(FACE_VS, FACE_FS);
+const lineProgram = program(LINE_VS, LINE_FS);
+
+function buffer(target, data, usage = gl.STATIC_DRAW) {
+  const b = gl.createBuffer();
+  gl.bindBuffer(target, b);
+  gl.bufferData(target, data, usage);
+  return b;
+}
+
+// ---------------------------------------------------------------- meshes on the GPU
+
+// Opaque triangles are drawn from the mesh's own buffers, grouped by color; translucent ones join one
+// list for the whole scene, sorted back to front while the view rests.
+const soup = { positions: [], colors: [], centroids: [], owners: [], count: 0 };
+
+function upload(item, allInRanges) {
+  const mesh = item.mesh;
+  const { indices, triColors, palette } = mesh;
+  const n = mesh.triCount;
+  const colorOf = (t) => (triColors ? triColors[t] : 0);
+  const counts = new Uint32Array(palette.length);
+  for (let t = 0; t < n; t++) counts[colorOf(t)]++;
+  mesh.counts = counts;
+  const opaque = palette.map((c) => allInRanges || c[3] >= 0.999);
+
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  const vbo = buffer(gl.ARRAY_BUFFER, mesh.positions);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+
+  const ranges = [];
+  let total = 0;
+  const offsets = new Uint32Array(palette.length);
+  palette.forEach((c, k) => {
+    if (!opaque[k] || !counts[k]) return;
+    offsets[k] = total;
+    ranges.push({ start: total * 3, count: counts[k] * 3, color: c });
+    total += counts[k];
+  });
+  const sorted = new Uint32Array(total * 3);
+  const translucent = [];
+  for (let t = 0; t < n; t++) {
+    const k = colorOf(t);
+    if (!opaque[k]) {
+      translucent.push(t);
+      continue;
+    }
+    const o = offsets[k]++ * 3;
+    sorted[o] = indices[t * 3];
+    sorted[o + 1] = indices[t * 3 + 1];
+    sorted[o + 2] = indices[t * 3 + 2];
+  }
+  buffer(gl.ELEMENT_ARRAY_BUFFER, sorted);
+  gl.bindVertexArray(null);
+  item.gpu = { vao, vbo, ranges, edges: null };
+
+  const p = mesh.positions;
+  for (const t of translucent) {
+    const c = palette[colorOf(t)];
+    let cx = 0, cy = 0, cz = 0;
+    for (let k = 0; k < 3; k++) {
+      const v = indices[t * 3 + k] * 3;
+      soup.positions.push(p[v], p[v + 1], p[v + 2]);
+      soup.colors.push(c[0] * 255, c[1] * 255, c[2] * 255, c[3] * 255);
+      cx += p[v]; cy += p[v + 1]; cz += p[v + 2];
+    }
+    soup.centroids.push(cx / 3, cy / 3, cz / 3);
+    soup.owners.push(item.id);
+    soup.count++;
+  }
+}
+
+for (const item of items) upload(item, item.kind === 'overlap');
+
+soup.vao = gl.createVertexArray();
+gl.bindVertexArray(soup.vao);
+buffer(gl.ARRAY_BUFFER, new Float32Array(soup.positions));
+gl.enableVertexAttribArray(0);
+gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+buffer(gl.ARRAY_BUFFER, new Uint8Array(soup.colors));
+gl.enableVertexAttribArray(1);
+gl.vertexAttribPointer(1, 4, gl.UNSIGNED_BYTE, true, 0, 0);
+soup.ibo = buffer(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(soup.count * 3), gl.DYNAMIC_DRAW);
+gl.bindVertexArray(null);
+soup.centroids = new Float32Array(soup.centroids);
+soup.owners = new Uint32Array(soup.owners);
+soup.positions = soup.colors = null;
+soup.drawCount = 0;
+
+// Edges where faces meet at more than the crease angle, change color or end, as Show Edges draws them.
+function edgesOf(mesh) {
+  const { positions: p, indices, triColors } = mesh;
+  const n = mesh.triCount;
+  const vertexCount = p.length / 3;
+
+  // One id per position, so that meshes that repeat vertices still find their neighbours.
+  const bits = new Uint32Array(p.buffer, p.byteOffset, p.length);
+  let cap = 1;
+  while (cap < vertexCount * 2) cap <<= 1;
+  const slots = new Int32Array(cap).fill(-1);
+  const weld = new Uint32Array(vertexCount);
+  for (let v = 0; v < vertexCount; v++) {
+    const x = bits[v * 3], y = bits[v * 3 + 1], z = bits[v * 3 + 2];
+    let h = (Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(z, 83492791)) & (cap - 1);
+    for (;;) {
+      const s = slots[h];
+      if (s < 0) { slots[h] = v; weld[v] = v; break; }
+      if (bits[s * 3] === x && bits[s * 3 + 1] === y && bits[s * 3 + 2] === z) { weld[v] = s; break; }
+      h = (h + 1) & (cap - 1);
+    }
+  }
+
+  const normals = new Float32Array(n * 3);
+  for (let t = 0; t < n; t++) {
+    const a = indices[t * 3] * 3, b = indices[t * 3 + 1] * 3, c = indices[t * 3 + 2] * 3;
+    const ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2];
+    const vx = p[c] - p[a], vy = p[c + 1] - p[a + 1], vz = p[c + 2] - p[a + 2];
+    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    const l = Math.hypot(nx, ny, nz) || 1;
+    normals[t * 3] = nx / l; normals[t * 3 + 1] = ny / l; normals[t * 3 + 2] = nz / l;
+  }
+
+  cap = 1;
+  while (cap < n * 3 * 2) cap <<= 1;
+  const keyA = new Int32Array(cap).fill(-1), keyB = new Int32Array(cap), first = new Int32Array(cap);
+  const cosCrease = Math.cos(creaseAngle * DEG);
+  const out = [];
+  const colorOf = (t) => (triColors ? triColors[t] : 0);
+  const emit = (t, i, j) => out.push(indices[t * 3 + i], indices[t * 3 + j], colorOf(t));
+  for (let t = 0; t < n; t++) {
+    for (let e = 0; e < 3; e++) {
+      const i = e, j = (e + 1) % 3;
+      let a = weld[indices[t * 3 + i]], b = weld[indices[t * 3 + j]];
+      if (a === b) continue;
+      if (a > b) [a, b] = [b, a];
+      let h = (Math.imul(a, 73856093) ^ Math.imul(b, 19349663)) & (cap - 1);
+      while (keyA[h] >= 0 && (keyA[h] !== a || keyB[h] !== b)) h = (h + 1) & (cap - 1);
+      if (keyA[h] < 0) {
+        keyA[h] = a; keyB[h] = b; first[h] = t * 3 + e;
+        continue;
+      }
+      const f = first[h];
+      if (f < 0) {
+        emit(t, i, j);  // a third face on one edge
+        continue;
+      }
+      first[h] = -1;
+      const u = Math.floor(f / 3);
+      const cos = normals[t * 3] * normals[u * 3] + normals[t * 3 + 1] * normals[u * 3 + 1] + normals[t * 3 + 2] * normals[u * 3 + 2];
+      if (cos < cosCrease || colorOf(t) !== colorOf(u)) emit(t, i, j);
+    }
+  }
+  for (let h = 0; h < cap; h++) {
+    if (keyA[h] >= 0 && first[h] >= 0) {
+      const f = first[h], t = Math.floor(f / 3), e = f % 3;
+      emit(t, e, (e + 1) % 3);
+    }
+  }
+  return out;
+}
+
+function edgeColor(c) {
+  const b = 2 * colors.edgeBrightness;
+  const lo = Math.min(b, 1), hi = Math.max(b - 1, 0);
+  return [c[0] * lo * (1 - hi) + hi, c[1] * lo * (1 - hi) + hi, c[2] * lo * (1 - hi) + hi, 1];
+}
+
+function ensureEdges(item) {
+  if (item.gpu.edges) return item.gpu.edges;
+  const raw = edgesOf(item.mesh);
+  const palette = item.mesh.palette;
+  const counts = new Uint32Array(palette.length);
+  for (let i = 2; i < raw.length; i += 3) counts[raw[i]]++;
+  const offsets = new Uint32Array(palette.length);
+  const ranges = [];
+  let total = 0;
+  palette.forEach((c, k) => {
+    if (!counts[k]) return;
+    offsets[k] = total;
+    ranges.push({ start: total * 2, count: counts[k] * 2, color: edgeColor(c) });
+    total += counts[k];
+  });
+  const lines = new Uint32Array(total * 2);
+  for (let i = 0; i < raw.length; i += 3) {
+    const o = offsets[raw[i + 2]]++ * 2;
+    lines[o] = raw[i];
+    lines[o + 1] = raw[i + 1];
+  }
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, item.gpu.vbo);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+  buffer(gl.ELEMENT_ARRAY_BUFFER, lines);
+  gl.bindVertexArray(null);
+  item.gpu.edges = { vao, ranges };
+  return item.gpu.edges;
+}
+
+// ---------------------------------------------------------------- picking
+
+// A bounding volume hierarchy per mesh, built the first time a ray reaches it.
+function bvhOf(mesh) {
+  if (mesh.bvh) return mesh.bvh;
+  const { positions: p, indices } = mesh;
+  const n = mesh.triCount;
+  const centroid = new Float32Array(n * 3);
+  const box = new Float32Array(n * 6);
+  for (let t = 0; t < n; t++) {
+    const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    for (let k = 0; k < 3; k++) {
+      const v = indices[t * 3 + k] * 3;
+      for (let a = 0; a < 3; a++) {
+        lo[a] = Math.min(lo[a], p[v + a]);
+        hi[a] = Math.max(hi[a], p[v + a]);
+      }
+    }
+    for (let a = 0; a < 3; a++) {
+      box[t * 6 + a] = lo[a];
+      box[t * 6 + 3 + a] = hi[a];
+      centroid[t * 3 + a] = (lo[a] + hi[a]) / 2;
+    }
+  }
+  const order = new Uint32Array(n);
+  for (let t = 0; t < n; t++) order[t] = t;
+  let capacity = Math.max(16, Math.ceil(n / 2));
+  let bounds = new Float32Array(capacity * 6), firstOf = new Int32Array(capacity), countOf = new Int32Array(capacity);
+  let nodes = 1;
+  const grow = () => {
+    capacity *= 2;
+    const b = new Float32Array(capacity * 6); b.set(bounds); bounds = b;
+    const f = new Int32Array(capacity); f.set(firstOf); firstOf = f;
+    const c = new Int32Array(capacity); c.set(countOf); countOf = c;
+  };
+  const stack = [[0, 0, n]];
+  while (stack.length) {
+    const [node, start, end] = stack.pop();
+    const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    const clo = [Infinity, Infinity, Infinity], chi = [-Infinity, -Infinity, -Infinity];
+    for (let i = start; i < end; i++) {
+      const t = order[i];
+      for (let a = 0; a < 3; a++) {
+        lo[a] = Math.min(lo[a], box[t * 6 + a]);
+        hi[a] = Math.max(hi[a], box[t * 6 + 3 + a]);
+        clo[a] = Math.min(clo[a], centroid[t * 3 + a]);
+        chi[a] = Math.max(chi[a], centroid[t * 3 + a]);
+      }
+    }
+    for (let a = 0; a < 3; a++) {
+      bounds[node * 6 + a] = lo[a];
+      bounds[node * 6 + 3 + a] = hi[a];
+    }
+    const count = end - start;
+    const extent = [chi[0] - clo[0], chi[1] - clo[1], chi[2] - clo[2]];
+    const axis = extent[0] >= extent[1] && extent[0] >= extent[2] ? 0 : extent[1] >= extent[2] ? 1 : 2;
+    if (count <= 8 || extent[axis] <= 0) {
+      firstOf[node] = start;
+      countOf[node] = count;
+      continue;
+    }
+    const split = (clo[axis] + chi[axis]) / 2;
+    let i = start, j = end - 1;
+    while (i <= j) {
+      if (centroid[order[i] * 3 + axis] < split) {
+        i++;
+      } else {
+        const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+        j--;
+      }
+    }
+    let mid = i;
+    if (mid === start || mid === end) mid = (start + end) >> 1;
+    while (nodes + 2 > capacity) grow();
+    const left = nodes;
+    nodes += 2;
+    firstOf[node] = left;
+    countOf[node] = 0;
+    stack.push([left, start, mid], [left + 1, mid, end]);
+  }
+  mesh.bvh = { bounds, firstOf, countOf, order };
+  return mesh.bvh;
+}
+
+function rayBox(b, o, inv, tMax, offset = 0) {
+  let t0 = 0, t1 = tMax;
+  for (let a = 0; a < 3; a++) {
+    let near = (b[offset + a] - o[a]) * inv[a], far = (b[offset + 3 + a] - o[a]) * inv[a];
+    if (near > far) [near, far] = [far, near];
+    t0 = near > t0 ? near : t0;
+    t1 = far < t1 ? far : t1;
+    if (t0 > t1) return false;
+  }
+  return true;
+}
+
+function rayTriangle(p, ia, ib, ic, o, d) {
+  const e1x = p[ib] - p[ia], e1y = p[ib + 1] - p[ia + 1], e1z = p[ib + 2] - p[ia + 2];
+  const e2x = p[ic] - p[ia], e2y = p[ic + 1] - p[ia + 1], e2z = p[ic + 2] - p[ia + 2];
+  const px = d[1] * e2z - d[2] * e2y, py = d[2] * e2x - d[0] * e2z, pz = d[0] * e2y - d[1] * e2x;
+  const det = e1x * px + e1y * py + e1z * pz;
+  if (Math.abs(det) < 1e-12) return Infinity;
+  const inv = 1 / det;
+  const tx = o[0] - p[ia], ty = o[1] - p[ia + 1], tz = o[2] - p[ia + 2];
+  const u = (tx * px + ty * py + tz * pz) * inv;
+  if (u < 0 || u > 1) return Infinity;
+  const qx = ty * e1z - tz * e1y, qy = tz * e1x - tx * e1z, qz = tx * e1y - ty * e1x;
+  const v = (d[0] * qx + d[1] * qy + d[2] * qz) * inv;
+  if (v < 0 || u + v > 1) return Infinity;
+  const t = (e2x * qx + e2y * qy + e2z * qz) * inv;
+  return t > 0 ? t : Infinity;
+}
+
+function intersect(mesh, o, d, tMax) {
+  const inv = [1 / d[0], 1 / d[1], 1 / d[2]];
+  const box = mesh.bbox;
+  if (!box || !rayBox([...box.min, ...box.max], o, inv, tMax)) return null;
+  const { bounds, firstOf, countOf, order } = bvhOf(mesh);
+  const p = mesh.positions, idx = mesh.indices;
+  let best = tMax, tri = -1;
+  const stack = [0];
+  while (stack.length) {
+    const node = stack.pop();
+    if (!rayBox(bounds, o, inv, best, node * 6)) continue;
+    const count = countOf[node];
+    if (count > 0) {
+      for (let k = firstOf[node], end = firstOf[node] + count; k < end; k++) {
+        const t = order[k];
+        const hit = rayTriangle(p, idx[t * 3] * 3, idx[t * 3 + 1] * 3, idx[t * 3 + 2] * 3, o, d);
+        if (hit < best) { best = hit; tri = t; }
+      }
+    } else {
+      stack.push(firstOf[node], firstOf[node] + 1);
+    }
+  }
+  return tri < 0 ? null : { t: best, tri };
+}
+
+// ---------------------------------------------------------------- camera
+
+// The 3D view's gimbal camera (src/glview/Camera.h): object_rot, object_trans and the distance.
+const camera = { rot: [35, 0, -25], trans: [0, 0, 0], dist: 140, fov: 22.5, ortho: false };
+let width = 1, height = 1;
+
+function cameraFromScene(c) {
+  camera.rot = [wrap(90 - c.vpr[0]), wrap(-c.vpr[1]), wrap(-c.vpr[2])];
+  camera.trans = [-c.vpt[0], -c.vpt[1], -c.vpt[2]];
+  camera.dist = c.vpd;
+  camera.fov = c.vpf;
+  camera.ortho = c.projection === 'orthogonal';
+}
+const vpt = () => camera.trans.map((v) => -v);
+const vpr = () => [wrap(90 - camera.rot[0]), wrap(-camera.rot[1]), wrap(-camera.rot[2])];
+
+// GLView::setupCamera(): look from (0, -d, 0) at the origin, Z up, then turn and move the model.
+function viewRotation() {
+  const look = new Float32Array([1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, -camera.dist, 1]);
+  return mul(mul(mul(look, rotation(0, camera.rot[0])), rotation(1, camera.rot[1])), rotation(2, camera.rot[2]));
+}
+const viewMatrix = () => mul(viewRotation(), translation(camera.trans));
+function projectionMatrix() {
+  const d = camera.dist, aspect = width / height;
+  if (camera.ortho) {
+    const h = d * Math.tan((camera.fov * DEG) / 2);
+    return ortho(-h * aspect, h * aspect, -h, h, -100 * d, 100 * d);
+  }
+  return perspective(camera.fov * DEG, aspect, 0.1 * d, 100 * d);
+}
+
+// QGLView::translate() with viewPortRelative: x right, y into the screen, z up.
+function translateView(x, y, z) {
+  const turn = (axis, deg, v) => apply(rotation(axis, deg), v, 0);
+  const v = turn(2, -camera.rot[2], turn(1, -camera.rot[1], turn(0, -camera.rot[0], [x, y, z])));
+  for (let k = 0; k < 3; k++) camera.trans[k] += v[k];
+}
+function rotateView(rx, ry, rz) {
+  camera.rot = [wrap(camera.rot[0] + rx), wrap(camera.rot[1] + ry), wrap(camera.rot[2] + rz)];
+}
+function zoomAt(x, y, v) {
+  const before = camera.dist;
+  camera.dist *= Math.pow(0.9, v / 120);
+  const ratio = before / camera.dist - 1;
+  const sx = (2 * (x + 0.5)) / width - 1, sy = 1 - (2 * (y + 0.5)) / height;
+  const h = camera.dist * Math.tan((camera.fov * DEG) / 2);
+  translateView(-ratio * sx * (width / height) * h, 0, -ratio * sy * h);
+}
+// Camera::viewAll(), fitting the narrower of the two fields of view.
+function fit(box, recenter) {
+  if (!box) return;
+  if (recenter) camera.trans = center(box).map((v) => -v);
+  const radius = length(sub(center(box), vpt())) + length(sub(box.max, box.min)) / 2;
+  const half = (camera.fov * DEG) / 2;
+  const narrow = Math.min(half, Math.atan(Math.tan(half) * (width / height)));
+  camera.dist = Math.max(radius, 1e-3) / Math.sin(narrow);
+}
+const VIEWS = {
+  top: [90, 0, 0], bottom: [270, 0, 0], left: [0, 0, 90], right: [0, 0, 270],
+  front: [0, 0, 0], back: [0, 0, 180], diagonal: [35, 0, -25],
+};
+const mmPerPixel = () => (2 * camera.dist * Math.tan((camera.fov * DEG) / 2)) / height;
+
+// ---------------------------------------------------------------- view state
+
+const state = { edges: true, axes: true, grid: true, xray: false, measure: false };
+let selected = new Set();
+let focusCollision = -1;
+let soupDirty = true;
+const measures = [];
+let pending = null;
+let snapPreview = null;
+let hover = null;
+let initialCamera = null;
+
+function partVisible(number) {
+  const part = parts.get(number);
+  return !part || part.visible;
+}
+// A # or % overlay goes with the part it is in.
+function itemVisible(item) {
+  if (!item.visible) return false;
+  if (item.kind === 'part') return partVisible(item.part);
+  if (item.kind === 'overlap') return true;
+  return item.info.part == null || partVisible(item.info.part);
+}
+function ghosted(item) {
+  if (item.kind !== 'part') return false;
+  if (focusCollision >= 0) {
+    const pair = pose.collisions[focusCollision].parts;
+    return !pair.includes(item.part);
+  }
+  return state.xray && selected.size > 0 && !selected.has(item.part);
+}
+
+// ---------------------------------------------------------------- frame
+
+let frameRequested = false;
+function render() {
+  if (!frameRequested) {
+    frameRequested = true;
+    requestAnimationFrame(draw);
+  }
+}
+let sortTimer = 0;
+function cameraMoved() {
+  hideTooltip();
+  setHoverText('');
+  render();
+  clearTimeout(sortTimer);
+  sortTimer = setTimeout(() => { soupDirty = true; render(); }, 120);
+  updateCameraText();
+}
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  width = Math.max(1, canvas.clientWidth);
+  height = Math.max(1, canvas.clientHeight);
+  for (const c of [canvas, labels]) {
+    c.width = Math.round(width * dpr);
+    c.height = Math.round(height * dpr);
+  }
+  render();
+}
+
+const lineBuffer = gl.createBuffer();
+const lineColorBuffer = gl.createBuffer();
+const lineVao = gl.createVertexArray();
+gl.bindVertexArray(lineVao);
+gl.bindBuffer(gl.ARRAY_BUFFER, lineBuffer);
+gl.enableVertexAttribArray(0);
+gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
+gl.bindBuffer(gl.ARRAY_BUFFER, lineColorBuffer);
+gl.enableVertexAttribArray(1);
+gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 0, 0);
+gl.bindVertexArray(null);
+
+function drawLines(mode, positions, lineColors, mvp, fade) {
+  if (!positions.length) return;
+  gl.useProgram(lineProgram.p);
+  gl.uniformMatrix4fv(lineProgram.u.uMVP, false, mvp);
+  gl.uniform4fv(lineProgram.u.uFade, fade || [0, 0, 0, 0]);
+  gl.bindVertexArray(lineVao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, lineBuffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STREAM_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER, lineColorBuffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(lineColors), gl.STREAM_DRAW);
+  gl.drawArrays(mode, 0, positions.length / 4);
+  gl.bindVertexArray(null);
+}
+
+function drawBackground() {
+  const top = colors.background, bottom = colors.backgroundStop;
+  gl.disable(gl.DEPTH_TEST);
+  drawLines(gl.TRIANGLE_STRIP,
+    [-1, 1, 0, 1, 1, 1, 0, 1, -1, -1, 0, 1, 1, -1, 0, 1],
+    [...top.slice(0, 3), 1, ...top.slice(0, 3), 1, ...bottom.slice(0, 3), 1, ...bottom.slice(0, 3), 1],
+    identity());
+  gl.enable(gl.DEPTH_TEST);
+}
+
+// GLView::showAxes() and showScalemarkers(): lines out to infinity, dimmer on the negative side,
+// with ticks whose spacing steps by ten as the distance does.
+const tickLabels = [];
+function drawAxes(mvp) {
+  const c = colors.axes;
+  const pos = [], col = [];
+  const line = (a, b, alpha) => {
+    pos.push(...a, ...b);
+    col.push(c[0], c[1], c[2], alpha, c[0], c[1], c[2], alpha);
+  };
+  for (let a = 0; a < 3; a++) {
+    const dir = [0, 0, 0, 0];
+    dir[a] = 1;
+    line([0, 0, 0, 1], dir, 1);
+    dir[a] = -1;
+    line([0, 0, 0, 1], dir, 0.35);
+  }
+  tickLabels.length = 0;
+  // An axis pointing at the viewer would stack all its labels on one spot.
+  const rot = viewRotation();
+  const endOn = [0, 1, 2].map((a) => Math.abs(rot[2 + 4 * a]) > 0.97);
+  const l = camera.dist;
+  const adjusted = Math.pow(10, Math.floor(Math.log10(l)));
+  const tick = adjusted / 10;
+  const divs = Math.floor(l / tick);
+  for (let div = 1; div < divs; div++) {
+    const i = div * tick;
+    const major = div % 10 === 0;
+    const size = l / (major ? 30 : 60);
+    const labelled = major || (div % 2 === 0 && l / adjusted < 3);
+    for (const s of [1, -1]) {
+      const v = s * i, alpha = s > 0 ? 1 : 0.35;
+      line([v, 0, 0, 1], [v, -size, 0, 1], alpha);
+      line([0, v, 0, 1], [-size, v, 0, 1], alpha);
+      line([0, 0, v, 1], [-size, 0, v, 1], alpha);
+      if (labelled) {
+        const text = trimmed(v, 6);
+        if (!endOn[0]) tickLabels.push([[v, -size * 1.6, 0], text]);
+        if (!endOn[1]) tickLabels.push([[-size * 1.6, v, 0], text]);
+        if (!endOn[2]) tickLabels.push([[-size * 1.6, 0, v], text]);
+      }
+    }
+  }
+  gl.depthMask(false);
+  drawLines(gl.LINES, pos, col, mvp);
+  gl.depthMask(true);
+}
+
+function drawGrid(mvp) {
+  const perPixel = mmPerPixel();
+  const minor = Math.pow(10, Math.ceil(Math.log10(perPixel * 10)));
+  const major = minor * 10;
+  const minorAlpha = 0.22 * clamp((minor / perPixel - 10) / 30, 0, 1);
+  const half = Math.ceil((perPixel * Math.max(width, height) * 0.9) / major) * major;
+  const pivot = vpt();
+  const cx = Math.round(pivot[0] / major) * major, cy = Math.round(pivot[1] / major) * major;
+  const c = colors.axes;
+  const pos = [], col = [];
+  const count = Math.round(half / minor);
+  for (let k = -count; k <= count; k++) {
+    const v = k * minor;
+    const isMajor = Math.abs(Math.round(v / major) * major - v) < minor / 2;
+    const alpha = isMajor ? 0.35 : minorAlpha;
+    if (alpha <= 0.005) continue;
+    pos.push(cx + v, cy - half, 0, 1, cx + v, cy + half, 0, 1, cx - half, cy + v, 0, 1, cx + half, cy + v, 0, 1);
+    for (let i = 0; i < 4; i++) col.push(c[0], c[1], c[2], alpha);
+  }
+  gl.depthMask(false);
+  drawLines(gl.LINES, pos, col, mvp, [cx, cy, 0, half]);
+  gl.depthMask(true);
+  return major;
+}
+
+function setFaceUniforms(mvp, mv) {
+  gl.useProgram(faceProgram.p);
+  gl.uniformMatrix4fv(faceProgram.u.uMVP, false, mvp);
+  gl.uniformMatrix4fv(faceProgram.u.uMV, false, mv);
+  gl.uniform1f(faceProgram.u.uAlpha, 1);
+  gl.uniform4f(faceProgram.u.uTint, 0, 0, 0, 0);
+}
+const accentRgb = () => {
+  const s = getComputedStyle(document.body).getPropertyValue('--accent').trim();
+  const v = parseInt(s.slice(1), 16);
+  return [(v >> 16 & 255) / 255, (v >> 8 & 255) / 255, (v & 255) / 255];
+};
+let accent = accentRgb();
+
+function drawRanges(item, alpha = 1, tint = 0) {
+  gl.bindVertexArray(item.gpu.vao);
+  gl.uniform1f(faceProgram.u.uAlpha, alpha);
+  gl.uniform4f(faceProgram.u.uTint, accent[0], accent[1], accent[2], tint);
+  for (const r of item.gpu.ranges) {
+    gl.vertexAttrib4fv(1, r.color);
+    gl.drawElements(gl.TRIANGLES, r.count, gl.UNSIGNED_INT, r.start * 4);
+  }
+}
+
+function drawEdges(item, mvp, color) {
+  const edges = ensureEdges(item);
+  gl.useProgram(lineProgram.p);
+  gl.uniformMatrix4fv(lineProgram.u.uMVP, false, mvp);
+  gl.uniform4f(lineProgram.u.uFade, 0, 0, 0, 0);
+  gl.bindVertexArray(edges.vao);
+  for (const r of edges.ranges) {
+    gl.vertexAttrib4fv(1, color || r.color);
+    gl.drawElements(gl.LINES, r.count, gl.UNSIGNED_INT, r.start * 4);
+  }
+}
+
+function sortSoup(mv) {
+  const n = soup.count;
+  const order = [];
+  for (let t = 0; t < n; t++) {
+    const item = items[soup.owners[t]];
+    if (itemVisible(item)) order.push(t);
+  }
+  if (order.length < 400000) {
+    const depth = new Float32Array(n);
+    for (const t of order) {
+      depth[t] = mv[2] * soup.centroids[t * 3] + mv[6] * soup.centroids[t * 3 + 1] + mv[10] * soup.centroids[t * 3 + 2];
+    }
+    order.sort((a, b) => depth[a] - depth[b]);
+  }
+  const index = new Uint32Array(order.length * 3);
+  order.forEach((t, i) => { index[i * 3] = t * 3; index[i * 3 + 1] = t * 3 + 1; index[i * 3 + 2] = t * 3 + 2; });
+  gl.bindVertexArray(soup.vao);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, soup.ibo);
+  gl.bufferSubData(gl.ELEMENT_ARRAY_BUFFER, 0, index);
+  gl.bindVertexArray(null);
+  soup.drawCount = index.length;
+  soupDirty = false;
+}
+
+let matrices = null;
+// The first frame goes up without edges, which take a moment to find in a large model.
+let edgesReady = false;
+function draw() {
+  frameRequested = false;
+  const dpr = window.devicePixelRatio || 1;
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  gl.clearColor(0, 0, 0, 1);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  drawBackground();
+
+  const view = viewMatrix(), proj = projectionMatrix();
+  const mvp = mul(proj, view);
+  matrices = { view, proj, mvp, inverse: invert(mvp) };
+  gl.enable(gl.DEPTH_TEST);
+  gl.depthFunc(gl.LEQUAL);
+  if (state.axes) drawAxes(mvp);
+
+  const visible = items.filter(itemVisible);
+  const solid = visible.filter((i) => i.kind !== 'overlap' && !ghosted(i));
+  gl.enable(gl.POLYGON_OFFSET_FILL);
+  gl.polygonOffset(1, 1);
+  setFaceUniforms(mvp, view);
+  for (const item of solid) {
+    const tint = item.kind === 'part' && selected.has(item.part) ? 0.18 : 0;
+    drawRanges(item, 1, tint);
+  }
+  gl.disable(gl.POLYGON_OFFSET_FILL);
+  if (edgesReady) {
+    if (state.edges) for (const item of solid) drawEdges(item, mvp);
+    for (const item of solid) {
+      if (item.kind === 'part' && selected.has(item.part)) drawEdges(item, mvp, [...accent, 1]);
+    }
+  }
+
+  if (state.grid) drawGrid(mvp);
+
+  if (soup.count) {
+    if (soupDirty) sortSoup(view);
+    gl.depthMask(false);
+    setFaceUniforms(mvp, view);
+    gl.bindVertexArray(soup.vao);
+    gl.drawElements(gl.TRIANGLES, soup.drawCount, gl.UNSIGNED_INT, 0);
+    gl.depthMask(true);
+  }
+
+  const ghosts = visible.filter((i) => i.kind === 'part' && ghosted(i));
+  if (ghosts.length) {
+    gl.depthMask(false);
+    setFaceUniforms(mvp, view);
+    for (const item of ghosts) drawRanges(item, 0.12);
+    gl.depthMask(true);
+  }
+
+  // Overlaps are inside the parts, so they are drawn through them.
+  const overlaps = visible.filter((i) => i.kind === 'overlap');
+  if (overlaps.length) {
+    gl.disable(gl.DEPTH_TEST);
+    setFaceUniforms(mvp, view);
+    for (const item of overlaps) drawRanges(item);
+    gl.enable(gl.DEPTH_TEST);
+  }
+  gl.bindVertexArray(null);
+
+  drawLabels(dpr);
+  if (!edgesReady) setTimeout(() => { edgesReady = true; render(); }, 0);
+}
+
+// ---------------------------------------------------------------- 2D overlay
+
+function project(p) {
+  const c = apply(matrices.mvp, p);
+  if (c[3] <= 1e-9) return null;
+  return [((c[0] / c[3] + 1) / 2) * width, ((1 - c[1] / c[3]) / 2) * height, c[2] / c[3]];
+}
+
+function drawLabels(dpr) {
+  const g = ctx2d;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, width, height);
+  const ink = cssColor(colors.axes, false);
+  const dark = document.body.classList.contains('dark');
+  g.font = '11px system-ui, -apple-system, sans-serif';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+
+  if (state.axes) {
+    g.fillStyle = ink;
+    const taken = [];
+    for (const [p, text] of tickLabels) {
+      const s = project(p);
+      if (!s || s[2] <= -1 || s[2] >= 1 || s[0] <= 0 || s[0] >= width || s[1] <= 0 || s[1] >= height) continue;
+      const w = g.measureText(text).width / 2 + 2;
+      const box = [s[0] - w, s[1] - 7, s[0] + w, s[1] + 7];
+      if (taken.some((b) => box[0] < b[2] && b[0] < box[2] && box[1] < b[3] && b[1] < box[3])) continue;
+      taken.push(box);
+      g.fillText(text, s[0], s[1]);
+    }
+  }
+
+  // Measurements, drawn over everything.
+  g.lineWidth = 2;
+  const marker = (s, color) => {
+    g.fillStyle = color;
+    g.beginPath();
+    g.arc(s[0], s[1], 4, 0, 2 * Math.PI);
+    g.fill();
+    g.strokeStyle = dark ? '#000' : '#fff';
+    g.lineWidth = 1.5;
+    g.stroke();
+  };
+  const measureColor = dark ? '#ffa657' : '#bc4c00';
+  for (const m of measures) {
+    const a = project(m.a), b = project(m.b);
+    if (!a || !b) continue;
+    g.strokeStyle = measureColor;
+    g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(a[0], a[1]);
+    g.lineTo(b[0], b[1]);
+    g.stroke();
+    marker(a, measureColor);
+    marker(b, measureColor);
+    const text = `${lengthText(length(sub(m.b, m.a)))} mm`;
+    const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+    g.font = '600 12px system-ui, -apple-system, sans-serif';
+    const w = g.measureText(text).width + 10;
+    g.fillStyle = dark ? 'rgba(13,17,23,0.85)' : 'rgba(255,255,255,0.9)';
+    g.fillRect(mx - w / 2, my - 10, w, 20);
+    g.fillStyle = measureColor;
+    g.fillText(text, mx, my);
+  }
+  if (pending) {
+    const a = project(pending);
+    if (a) marker(a, measureColor);
+  }
+  if (snapPreview && state.measure) {
+    const s = project(snapPreview.point);
+    if (s) {
+      g.strokeStyle = measureColor;
+      g.lineWidth = 1.5;
+      g.beginPath();
+      if (snapPreview.snapped) g.rect(s[0] - 5, s[1] - 5, 10, 10);
+      else g.arc(s[0], s[1], 5, 0, 2 * Math.PI);
+      g.stroke();
+    }
+  }
+
+  // Axis directions, as in the corner of the 3D view.
+  const rot = viewRotation();
+  const ox = 40, oy = height - 92;
+  g.lineWidth = 2;
+  g.font = '600 11px system-ui, -apple-system, sans-serif';
+  const axisColors = ['#d62728', '#2ca02c', '#1f77b4'];
+  const ends = [0, 1, 2].map((a) => {
+    const d = [0, 0, 0];
+    d[a] = 1;
+    const v = apply(rot, d, 0);
+    return { a, x: v[0], y: v[1], z: v[2] };
+  }).sort((p, q) => p.z - q.z);
+  for (const e of ends) {
+    g.strokeStyle = axisColors[e.a];
+    g.beginPath();
+    g.moveTo(ox, oy);
+    g.lineTo(ox + e.x * 24, oy - e.y * 24);
+    g.stroke();
+    g.fillStyle = axisColors[e.a];
+    if (Math.hypot(e.x, e.y) > 0.2) g.fillText('XYZ'[e.a], ox + e.x * 33, oy - e.y * 33);
+  }
+
+  // A scale bar of 1, 2 or 5 times a power of ten millimetres, about 100 pixels long.
+  const perPixel = mmPerPixel();
+  const target = perPixel * 110;
+  const power = Math.pow(10, Math.floor(Math.log10(target)));
+  const step = [1, 2, 5, 10].map((m) => m * power).filter((v) => v <= target).pop() || power;
+  const bar = step / perPixel;
+  const bx = 84, by = height - 76;
+  g.strokeStyle = ink;
+  g.lineWidth = 2;
+  g.beginPath();
+  g.moveTo(bx, by - 5); g.lineTo(bx, by); g.lineTo(bx + bar, by); g.lineTo(bx + bar, by - 5);
+  g.stroke();
+  g.fillStyle = ink;
+  g.textAlign = 'left';
+  g.font = '12px system-ui, -apple-system, sans-serif';
+  g.fillText(`${trimmed(step, 6)} mm${camera.ortho ? '' : ' at the pivot'}`, bx, by - 14);
+  g.textAlign = 'center';
+}
+
+// ---------------------------------------------------------------- input
+
+function rayAt(x, y) {
+  const nx = (2 * x) / width - 1, ny = 1 - (2 * y) / height;
+  const a = apply(matrices.inverse, [nx, ny, -1]), b = apply(matrices.inverse, [nx, ny, 1]);
+  const o = [a[0] / a[3], a[1] / a[3], a[2] / a[3]];
+  const e = [b[0] / b[3], b[1] / b[3], b[2] / b[3]];
+  return { o, d: normalize(sub(e, o)) };
+}
+
+function pick(x, y) {
+  if (!matrices) return null;
+  const { o, d } = rayAt(x, y);
+  let best = null;
+  for (const item of items) {
+    if (item.kind !== 'part' || !itemVisible(item) || ghosted(item)) continue;
+    const hit = intersect(item.mesh, o, d, best ? best.t : Infinity);
+    if (hit) best = { ...hit, item };
+  }
+  if (!best) return null;
+  best.point = [o[0] + d[0] * best.t, o[1] + d[1] * best.t, o[2] + d[2] * best.t];
+  return best;
+}
+
+// The hit point, or a corner of the triangle hit when one is within a few pixels of the cursor.
+function snapped(hit, x, y) {
+  if (!hit) return null;
+  const { positions: p, indices } = hit.item.mesh;
+  let best = null, bestDistance = 9;
+  for (let k = 0; k < 3; k++) {
+    const v = indices[hit.tri * 3 + k] * 3;
+    const corner = [p[v], p[v + 1], p[v + 2]];
+    const s = project(corner);
+    if (!s) continue;
+    const distance = Math.hypot(s[0] - x, s[1] - y);
+    if (distance < bestDistance) { best = corner; bestDistance = distance; }
+  }
+  return { point: best || hit.point, snapped: !!best, item: hit.item };
+}
+
+const pointers = new Map();
+let drag = null;
+
+function dragAction(e) {
+  const shift = e.shiftKey, ctrl = e.ctrlKey || e.metaKey || e.altKey;
+  if (e.pointerType === 'touch') return 'rotate';
+  if (drag.button === 0) return ctrl ? (shift ? 'zoom' : 'pan') : shift ? 'pitchroll' : 'rotate';
+  if (drag.button === 1) return shift ? 'zoom' : 'fore';
+  return shift ? 'zoom' : 'pan';
+}
+
+canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+canvas.addEventListener('pointerdown', (e) => {
+  canvas.focus();
+  canvas.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, [e.offsetX, e.offsetY]);
+  if (pointers.size === 1) {
+    drag = { button: e.button, x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, moved: false };
+  } else {
+    drag = null;
+  }
+  hideTooltip();
+});
+canvas.addEventListener('pointermove', (e) => {
+  if (pointers.size === 2 && pointers.has(e.pointerId)) {
+    const [a, b] = [...pointers.values()];
+    const before = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    pointers.set(e.pointerId, [e.offsetX, e.offsetY]);
+    const [c, d] = [...pointers.values()];
+    const after = Math.hypot(c[0] - d[0], c[1] - d[1]);
+    const mid2 = [(c[0] + d[0]) / 2, (c[1] + d[1]) / 2];
+    if (before > 0 && after > 0) zoomAt(mid2[0], mid2[1], (Math.log(after / before) / Math.log(1 / 0.9)) * 120);
+    translateView(((mid2[0] - mid[0]) / width) * 3 * camera.dist * 0.7, 0, (-(mid2[1] - mid[1]) / height) * 3 * camera.dist * 0.7);
+    cameraMoved();
+    return;
+  }
+  if (drag) {
+    const dx = (e.clientX - drag.x) * 0.7, dy = (e.clientY - drag.y) * 0.7;
+    drag.x = e.clientX;
+    drag.y = e.clientY;
+    if (!drag.moved && Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) < 4) return;
+    drag.moved = true;
+    canvas.classList.add('dragging');
+    const action = dragAction(e);
+    if (action === 'rotate') rotateView(dy, 0, dx);
+    else if (action === 'pitchroll') rotateView(dy, dx, 0);
+    else if (action === 'pan') translateView((dx / width) * 3 * camera.dist, 0, (-dy / height) * 3 * camera.dist);
+    else if (action === 'fore') translateView(0, (-dy / height) * 3 * camera.dist, 0);
+    else if (action === 'zoom') camera.dist *= Math.pow(0.9, (-dy * 12) / 120);
+    cameraMoved();
+    return;
+  }
+  queueHover(e.offsetX, e.offsetY, e.clientX, e.clientY);
+});
+function endPointer(e) {
+  pointers.delete(e.pointerId);
+  canvas.classList.remove('dragging');
+  if (drag && !drag.moved && e.type === 'pointerup' && drag.button === 0) click(e);
+  drag = null;
+}
+canvas.addEventListener('pointerup', endPointer);
+canvas.addEventListener('pointercancel', endPointer);
+canvas.addEventListener('pointerleave', () => { hideTooltip(); hover = null; setHoverText(''); });
+canvas.addEventListener('dblclick', (e) => {
+  const hit = pick(e.offsetX, e.offsetY);
+  if (!hit || state.measure) return;
+  camera.trans = hit.point.map((v) => -v);
+  cameraMoved();
+});
+canvas.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const scale = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 800 : 1;
+  const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  let v = -delta * scale * 1.2;
+  if (e.ctrlKey) v *= 4;
+  if (e.shiftKey) camera.fov = clamp(camera.fov * Math.pow(0.9, v / 120), 1, 160);
+  else zoomAt(e.offsetX, e.offsetY, v);
+  cameraMoved();
+}, { passive: false });
+
+function click(e) {
+  const hit = pick(e.offsetX, e.offsetY);
+  if (state.measure) {
+    const s = snapped(hit, e.offsetX, e.offsetY);
+    if (!s) return;
+    if (!pending) {
+      pending = s.point;
+    } else if (length(sub(s.point, pending)) > 1e-9) {
+      measures.push({ a: pending, b: s.point });
+      pending = null;
+      buildMeasures();
+    }
+    render();
+    return;
+  }
+  focusCollision = -1;
+  const add = e.shiftKey || e.metaKey || e.ctrlKey;
+  if (!hit) {
+    if (!add) selected.clear();
+  } else if (add) {
+    if (selected.has(hit.item.part)) selected.delete(hit.item.part);
+    else selected.add(hit.item.part);
+  } else {
+    selected = new Set([hit.item.part]);
+  }
+  selectionChanged(true);
+}
+
+let hoverQueued = null;
+function queueHover(x, y, cx, cy) {
+  const first = !hoverQueued;
+  hoverQueued = { x, y, cx, cy };
+  if (first) requestAnimationFrame(doHover);
+}
+function doHover() {
+  const q = hoverQueued;
+  hoverQueued = null;
+  if (!q || drag) return;
+  const hit = pick(q.x, q.y);
+  if (state.measure) {
+    snapPreview = snapped(hit, q.x, q.y);
+    render();
+  }
+  hover = hit;
+  if (!hit) {
+    hideTooltip();
+    setHoverText('');
+    return;
+  }
+  const part = parts.get(hit.item.part);
+  const point = state.measure && snapPreview ? snapPreview.point : hit.point;
+  const head = `#${part.number} ${part.name}${part.location ? '  ·  ' + locationText(part.location) : ''}`;
+  const tip = $('tooltip');
+  tip.textContent = `${head}\n${pointText(point)} mm`;
+  tip.style.display = 'block';
+  const r = tip.getBoundingClientRect();
+  tip.style.left = `${Math.min(q.cx + 14, window.innerWidth - r.width - 8)}px`;
+  tip.style.top = `${Math.min(q.cy + 16, window.innerHeight - r.height - 8)}px`;
+  setHoverText(`${head}  ·  ${pointText(point)} mm`);
+}
+function hideTooltip() {
+  $('tooltip').style.display = 'none';
+}
+function setHoverText(text) {
+  $('hover').textContent = text || 'Drag to turn  ·  right-drag to pan  ·  scroll to zoom  ·  M to measure  ·  ? for more';
+}
+
+window.addEventListener('keydown', (e) => {
+  if (e.target instanceof HTMLInputElement || e.metaKey || e.ctrlKey || e.altKey) return;
+  const key = e.key.toLowerCase();
+  const views = ['top', 'bottom', 'left', 'right', 'front', 'back', 'diagonal'];
+  if (key >= '1' && key <= '7') setView(views[Number(key) - 1]);
+  else if (key === 'f' || key === '0') act('fit');
+  else if (key === 'r') act('reset');
+  else if (key === 'o') toggle('ortho');
+  else if (key === 'e') toggle('edges');
+  else if (key === 'a') toggle('axes');
+  else if (key === 'g') toggle('grid');
+  else if (key === 'x') toggle('xray');
+  else if (key === 'm') toggle('measure');
+  else if (key === '?' || key === 'h') act('help');
+  else if (key === 'escape') {
+    if ($('help').style.display === 'block') { act('help'); return; }
+    pending = null;
+    measures.length = 0;
+    buildMeasures();
+    selected.clear();
+    focusCollision = -1;
+    selectionChanged(false);
+  } else {
+    return;
+  }
+  e.preventDefault();
+});
+
+// ---------------------------------------------------------------- toolbar
+
+function setView(name) {
+  camera.rot = [...VIEWS[name]];
+  cameraMoved();
+}
+function act(name) {
+  if (name === 'fit') {
+    fit(visibleBox() || sceneBox, true);
+    cameraMoved();
+  } else if (name === 'reset') {
+    Object.assign(camera, JSON.parse(initialCamera));
+    syncToggles();
+    cameraMoved();
+  } else if (name === 'help') {
+    const help = $('help');
+    help.style.display = help.style.display === 'block' ? 'none' : 'block';
+  }
+}
+function toggle(name) {
+  if (name === 'ortho') camera.ortho = !camera.ortho;
+  else state[name] = !state[name];
+  if (name === 'measure') {
+    canvas.classList.toggle('measuring', state.measure);
+    pending = null;
+    snapPreview = null;
+  }
+  syncToggles();
+  cameraMoved();
+}
+function syncToggles() {
+  for (const b of document.querySelectorAll('[data-toggle]')) {
+    const name = b.dataset.toggle;
+    b.classList.toggle('on', name === 'ortho' ? camera.ortho : state[name]);
+  }
+}
+for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', () => setView(b.dataset.view));
+for (const b of document.querySelectorAll('[data-act]')) b.addEventListener('click', () => act(b.dataset.act));
+for (const b of document.querySelectorAll('[data-toggle]')) b.addEventListener('click', () => toggle(b.dataset.toggle));
+$('help').addEventListener('click', () => act('help'));
+
+function updateCameraText() {
+  const t = vpt(), r = vpr();
+  const n = (v) => trimmed(v, 2);
+  $('cameraText').textContent = `--camera=${[...t, ...r, camera.dist].map(n).join(',')}`;
+}
+$('copyCamera').addEventListener('click', async () => {
+  const text = $('cameraText').textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (err) {
+    const area = el('textarea');
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand('copy');
+    area.remove();
+  }
+  const b = $('copyCamera');
+  b.textContent = 'Copied';
+  setTimeout(() => { b.textContent = 'Copy'; }, 1200);
+});
+
+// ---------------------------------------------------------------- panel
+
+const panel = $('panel');
+const rows = new Map();
+
+function visibleBox() {
+  return unionBox(items.filter((i) => i.kind !== 'overlap' && itemVisible(i)).map((i) => i.mesh.bbox));
+}
+// The color covering the most area, which a cavity's many small faces don't outweigh.
+function dominantColor(mesh) {
+  const { positions: p, indices, triColors, palette } = mesh;
+  if (!triColors) return palette[0];
+  const area = new Float64Array(palette.length);
+  for (let t = 0; t < mesh.triCount; t++) {
+    const a = indices[t * 3] * 3, b = indices[t * 3 + 1] * 3, c = indices[t * 3 + 2] * 3;
+    const u = [p[b] - p[a], p[b + 1] - p[a + 1], p[b + 2] - p[a + 2]];
+    const v = [p[c] - p[a], p[c + 1] - p[a + 1], p[c + 2] - p[a + 2]];
+    area[triColors[t]] += length(cross(u, v));
+  }
+  let best = 0;
+  area.forEach((x, k) => { if (x > area[best]) best = k; });
+  return palette[best];
+}
+
+function section(title, extra) {
+  const s = el('section');
+  const h = el('h2');
+  h.append(el('span', '', title), el('span', 'grow'));
+  if (extra) h.append(...extra);
+  s.append(h);
+  panel.append(s);
+  return s;
+}
+
+function buildPanel() {
+  panel.textContent = '';
+  const shown = scene.parts.filter((p) => parts.get(p.number).item).length;
+  const hideButton = el('button', 'small', 'Hide');
+  hideButton.title = 'Hide the parts list';
+  hideButton.addEventListener('click', () => { panel.classList.add('hidden'); });
+  const allButton = el('button', 'small', 'All');
+  allButton.title = 'Show every part';
+  allButton.addEventListener('click', () => {
+    for (const part of parts.values()) part.visible = true;
+    visibilityChanged();
+  });
+  const partsSection = section(`Parts · ${shown} of ${scene.parts.length} drawn`, [allButton, hideButton]);
+  for (const p of scene.parts) {
+    const part = parts.get(p.number);
+    const row = el('div', 'row');
+    const box = el('input');
+    box.type = 'checkbox';
+    box.title = 'Show or hide (Alt: show only this one)';
+    const swatch = el('span', 'swatch');
+    const name = el('span', 'name');
+    name.append(el('b', '', `#${p.number}`), document.createTextNode(p.name || '?'));
+    name.title = p.description || '';
+    const sub = el('div', 'sub');
+    const detail = el('div', 'detail');
+    if (part.item) {
+      box.checked = true;
+      box.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (e.altKey) {
+          for (const other of parts.values()) other.visible = other === part;
+        } else {
+          part.visible = box.checked;
+        }
+        visibilityChanged();
+      });
+      swatch.style.background = cssColor(dominantColor(part.item.mesh));
+      sub.textContent = [locationText(p.location), sizeText(p.bbox)].filter(Boolean).join('  ·  ');
+      detail.textContent = `${p.description}  ·  ${part.item.mesh.triCount} triangles`;
+      row.addEventListener('click', (e) => {
+        focusCollision = -1;
+        if (e.shiftKey || e.metaKey || e.ctrlKey) {
+          if (selected.has(p.number)) selected.delete(p.number);
+          else selected.add(p.number);
+        } else {
+          selected = selected.size === 1 && selected.has(p.number) ? new Set() : new Set([p.number]);
+        }
+        selectionChanged(false);
+      });
+      row.addEventListener('dblclick', () => {
+        selected = new Set([p.number]);
+        selectionChanged(false);
+        fit(part.item.mesh.bbox, true);
+        cameraMoved();
+      });
+    } else {
+      box.disabled = true;
+      row.classList.add('off');
+      const why = p.status === 'background' ? 'a % part: drawn as a ghost, under Overlays' : 'empty: nothing to draw';
+      sub.textContent = [locationText(p.location), why].filter(Boolean).join('  ·  ');
+    }
+    row.append(box, swatch, name, el('span'), sub, detail);
+    partsSection.append(row);
+    rows.set(p.number, { row, box });
+  }
+
+  const interferenceSection = section('Interference');
+  if (!scene.info.interferenceChecked) {
+    interferenceSection.append(el('div', 'note', 'Not checked. Export with --interference-check to see where parts overlap.'));
+  } else if (!pose.collisions.length) {
+    interferenceSection.append(el('div', 'note good', 'No parts overlap.'));
+  } else {
+    interferenceSection.append(el('div', 'note bad', `${pose.collisions.length} overlapping pair${pose.collisions.length > 1 ? 's' : ''}, drawn in red through the parts. Click one to look at it.`));
+    pose.collisions.forEach((c, i) => {
+      const row = el('div', 'row');
+      const a = parts.get(c.parts[0]), b = parts.get(c.parts[1]);
+      const name = el('span', 'name');
+      name.append(el('b', '', `#${c.parts[0]} ↔ #${c.parts[1]}`), document.createTextNode(`${a ? a.name : '?'} and ${b ? b.name : '?'}`));
+      const sub = el('div', 'sub', `${trimmed(c.volume, 3)} mm³ of overlap`);
+      const detail = el('div', 'detail');
+      for (const prim of c.primitives) {
+        detail.append(el('div', '', `#${prim.part} ${prim.name}  ${locationText(prim.location)}  ·  ${trimmed(prim.volume, 3)} mm³`));
+      }
+      const swatch = el('span', 'swatch');
+      swatch.style.background = 'rgba(255, 64, 64, 0.8)';
+      row.append(el('span'), swatch, name, el('span'), sub, detail);
+      row.addEventListener('click', () => {
+        focusCollision = focusCollision === i ? -1 : i;
+        selected = focusCollision >= 0 ? new Set(c.parts) : new Set();
+        const item = items.find((it) => it.kind === 'overlap' && it.collision === i);
+        if (focusCollision >= 0 && item) {
+          fit(item.mesh.bbox, true);
+          camera.dist *= 2.5;
+          cameraMoved();
+        }
+        selectionChanged(false);
+      });
+      interferenceSection.append(row);
+      rows.set(`collision${i}`, { row });
+    });
+  }
+
+  if (pose.overlays.length) {
+    const overlaySection = section('Overlays');
+    items.filter((i) => i.kind === 'highlight' || i.kind === 'background').forEach((item) => {
+      const row = el('div', 'row');
+      const box = el('input');
+      box.type = 'checkbox';
+      box.checked = true;
+      box.addEventListener('change', () => { item.visible = box.checked; visibilityChanged(); });
+      const swatch = el('span', 'swatch');
+      swatch.style.background = cssColor(dominantColor(item.mesh));
+      const name = el('span', 'name');
+      name.append(el('b', '', item.kind === 'highlight' ? '#' : '%'), document.createTextNode(item.info.name || '?'));
+      const sub = el('div', 'sub', [locationText(item.info.location), item.kind === 'highlight' ? 'highlighted, and part of the model' : 'background, not part of the model'].filter(Boolean).join('  ·  '));
+      row.append(box, swatch, name, el('span'), sub);
+      overlaySection.append(row);
+    });
+  }
+
+  const measureSection = section('Measurements');
+  measureSection.id = 'measures';
+  buildMeasures();
+}
+
+function buildMeasures() {
+  const s = $('measures');
+  if (!s) return;
+  for (const child of [...s.children].slice(1)) child.remove();
+  if (!measures.length) {
+    s.append(el('div', 'note', 'Press M, then click two points on the model.'));
+    return;
+  }
+  measures.forEach((m, i) => {
+    const d = sub(m.b, m.a);
+    const row = el('div', 'row');
+    const name = el('span', 'name');
+    name.append(el('b', '', `${lengthText(length(d))} mm`));
+    const remove = el('button', 'small', '×');
+    remove.title = 'Remove';
+    remove.addEventListener('click', () => { measures.splice(i, 1); buildMeasures(); render(); });
+    const subText = el('div', 'sub', `Δx ${trimmed(d[0], 3)}  Δy ${trimmed(d[1], 3)}  Δz ${trimmed(d[2], 3)}  ·  from ${pointText(m.a)}`);
+    row.append(el('span'), el('span'), name, remove, subText);
+    s.append(row);
+  });
+}
+
+function selectionChanged(scroll) {
+  for (const [key, { row }] of rows) {
+    if (typeof key === 'number') row.classList.toggle('selected', selected.has(key));
+    else row.classList.toggle('selected', key === `collision${focusCollision}`);
+  }
+  if (scroll && selected.size === 1) {
+    const entry = rows.get([...selected][0]);
+    if (entry) entry.row.scrollIntoView({ block: 'nearest' });
+  }
+  render();
+}
+
+function visibilityChanged() {
+  for (const [key, entry] of rows) {
+    if (typeof key !== 'number' || !entry.box) continue;
+    const part = parts.get(key);
+    if (part.item) {
+      entry.box.checked = part.visible;
+      entry.row.classList.toggle('off', !part.visible);
+    }
+  }
+  soupDirty = true;
+  render();
+}
+
+// ---------------------------------------------------------------- start
+
+const info = scene.info;
+document.title = `${info.title || 'Model'} · OpenSCAD`;
+$('name').textContent = info.title || 'Model';
+const meta = [`OpenSCAD ${info.generator.version}`, info.created.replace('T', ' ').replace('Z', ' UTC')];
+if (info.defines.length) meta.push(`-D ${info.defines.join(' -D ')}`);
+if (info.parameterSet) meta.push(`parameter set "${info.parameterSet}"`);
+if (pose.label) meta.push(pose.label);
+$('meta').textContent = meta.join('  ·  ');
+const drawnParts = pose.parts.length;
+$('size').textContent = sceneBox ? `${sizeText(sceneBox)}  ·  ${drawnParts} part${drawnParts === 1 ? '' : 's'}` : '';
+$('showPanel').addEventListener('click', () => panel.classList.remove('hidden'));
+
+buildPanel();
+setHoverText('');
+new ResizeObserver(resize).observe(canvas);
+resize();
+cameraFromScene(scene.camera);
+if (scene.camera.viewall) fit(sceneBox, scene.camera.autocenter);
+else if (scene.camera.autocenter && sceneBox) camera.trans = center(sceneBox).map((v) => -v);
+initialCamera = JSON.stringify(camera);
+syncToggles();
+updateCameraText();
+render();
+})();
+</script>
+</body>
+</html>

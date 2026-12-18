@@ -54,6 +54,7 @@ class LibraryInfoDialog;
 class Preferences;
 class ProgressWidget;
 struct RenderResult;
+namespace interference { struct Report; }
 namespace OpenScad::Animate { struct FrameResult; }
 
 #include "RenderStatistic.h"
@@ -359,6 +360,7 @@ private slots:
   bool canExport(unsigned int dim);
   void actionExport(unsigned int dim, ExportInfo& exportInfo);
   void actionExportFileFormat(int fmt);
+  void actionExportViewer();
   void on_editActionCopyViewport_triggered();
   void on_designActionFlushCaches_triggered();
 
@@ -450,6 +452,14 @@ private:
   std::unordered_map<int, pick::LeafTree> pickOverlayLeaves;  // by the overlay's node
   // The # and % overlays the view draws over rootGeom, from the same render.
   std::vector<overlay::Mesh> pickOverlays;
+  // The model behind rootGeom, for an HTML export: a preview since may have replaced `tree`.
+  struct RenderedModel {
+    std::shared_ptr<const AbstractNode> root;
+    std::string documentPath;
+    std::string title;
+    double time = 0.0;
+    std::shared_ptr<const interference::Report> interference;  // null if the check didn't run
+  } renderedModel;
   // The geometry of the hull() and other nodes the picker names whole, held for the result on
   // screen, which the geometry cache may drop; each render takes over what the last one held.
   std::shared_ptr<const pick::WholeGeometry> pickWholeGeometry;

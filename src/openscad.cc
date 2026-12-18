@@ -36,6 +36,7 @@
 #endif
 #include <libintl.h>
 
+#include <algorithm>
 #include <array>
 #include <boost/algorithm/string/case_conv.hpp>
 #include <boost/algorithm/string/classification.hpp>
@@ -108,6 +109,7 @@
 #include "geometry/PolySet.h"
 #ifdef ENABLE_MANIFOLD
 #include "geometry/InterferenceCheck.h"
+#include "io/export_html.h"
 #endif
 #include "glview/Camera.h"
 #include "glview/ColorMap.h"
@@ -477,19 +479,20 @@ int do_export(const CommandLine& cmd, const RenderVariables& render_variables, F
 #ifdef ENABLE_MANIFOLD
   // Ahead of the export, so the report is written for every format and reaches disk before
   // --hardwarnings can turn a Warning below into an exception.
+  std::optional<interference::Report> report;  // also drawn by an HTML export
   if (cmd.interferenceCheck) {
     const RenderStatistic::ScopedPhase phase(renderStatistic, RenderStatistic::PHASE_INTERFERENCE);
     interference::Options opts;
     // As Location::fileName() spells it, so steps in the main file compare equal.
     opts.currentFile = fpath.generic_string();
-    const interference::Report report = interference::run(tree, opts);
+    report = interference::run(tree, opts);
     const bool toStdout = cmd.interferenceFile == "-";
     if (!with_output(toStdout, cmd.interferenceFile, [&](std::ostream& stream) {
-          interference::writeJson(report, tree, opts, stream);
+          interference::writeJson(*report, tree, opts, stream);
         })) {
       return 1;
     }
-    interference::logReport(report, tree);
+    interference::logReport(*report, tree);
   }
 #endif
 
@@ -514,6 +517,57 @@ int do_export(const CommandLine& cmd, const RenderVariables& render_variables, F
                 [&root_file, &fpath](std::ostream& stream) { export_param(root_file, fpath, stream); });
   } else if (export_format == FileFormat::ECHO) {
     // echo -> don't need to evaluate any geometry
+#ifdef ENABLE_MANIFOLD
+  } else if (export_format == FileFormat::HTML) {
+    evaluated_geometry = true;
+    GeometryEvaluator geomevaluator(tree);
+    std::vector<html::Part> parts;
+    std::vector<overlay::Mesh> overlays;
+    {
+      // Each part on its own: their union, which the page doesn't draw, would cost the most.
+      const RenderStatistic::ScopedPhase phase(renderStatistic, RenderStatistic::PHASE_GEOMETRY);
+      parts = html::collectParts(tree, geomevaluator);
+      overlays = overlay::collect(tree, *tree.root());
+    }
+    Geometry::Geometries shown;
+    for (const auto& part : parts) {
+      if (part.geometry) shown.emplace_back(nullptr, part.geometry);
+    }
+    root_geom = std::make_shared<GeometryList>(shown);
+    const bool anyOverlay = std::any_of(overlays.begin(), overlays.end(), [](const overlay::Mesh& mesh) {
+      return mesh.kind != overlay::Kind::Interference;
+    });
+    if (shown.empty() && !anyOverlay) {
+      LOG("Current top level object is empty.");
+      return 1;
+    }
+
+    html::Info info;
+    info.title = cmd.is_stdin ? "<stdin>" : fs::path(cmd.filename).filename().string();
+    std::istringstream defines(commandline_commands);
+    for (std::string line; std::getline(defines, line);) {
+      if (!line.empty() && line.back() == ';') line.pop_back();
+      if (!line.empty()) info.defines.push_back(line);
+    }
+    if (!cmd.parameterFile.empty()) info.parameterSet = cmd.setName;
+    info.time = render_variables.time;
+
+    const RenderStatistic::ScopedPhase exportPhase(renderStatistic, RenderStatistic::PHASE_EXPORT);
+    html::Stats stats;
+    bool exported = false;
+    const bool wrote = with_output(cmd.is_stdout, filename_str, [&](std::ostream& stream) {
+      exported = html::exportViewer(parts, overlays, report ? &*report : nullptr, tree, camera, info,
+                                    stream, &stats);
+    });
+    if (!wrote || !exported) return 1;
+    if (!cmd.is_stdout) {
+      std::error_code error;
+      const auto bytes = fs::file_size(fs::u8path(filename_str), error);
+      LOG("Wrote %1$s: %2$d part(s) drawn, %3$d triangles, %4$.1f MB.", filename_str, stats.partsShown,
+          stats.triangles, error ? 0.0 : bytes / 1e6);
+    }
+    renderStatistic.endPhase(RenderStatistic::PHASE_EXPORT);
+#endif
   } else {
     evaluated_geometry = true;
     GeometryEvaluator geomevaluator(tree);
@@ -599,6 +653,19 @@ int cmdline(const CommandLine& cmd)
         suffix);
       return 1;
     }
+  }
+
+  if (export_format == FileFormat::HTML) {
+#ifdef ENABLE_MANIFOLD
+    if (cmd.animate.frames) {
+      LOG("An HTML viewer shows one pose, so it can't be combined with --animate yet. Pick the pose "
+          "with -D '$t=0.25' instead.");
+      return 1;
+    }
+#else
+    LOG("HTML export requires the Manifold backend (build with ENABLE_MANIFOLD).");
+    return 1;
+#endif
   }
 
   if (cmd.interferenceCheck && cmd.interferenceFile == "-" &&
@@ -920,8 +987,16 @@ int openscad_main(int argc, char **argv)
       "default so asciistl should be explicitly specified in scripts when needed.\n")
     ("o,o", po::value<std::vector<std::string>>(),
       "output specified file instead of running the GUI. The file extension specifies the type: stl, "
-      "off, wrl, amf, 3mf, csg, dxf, svg, pdf, png, echo, ast, nef3, nefdbg, param, pov. May be "
-      "used multiple times for different exports. Use '-' for stdout.\n")
+      "off, wrl, amf, 3mf, csg, dxf, svg, pdf, png, echo, ast, nef3, nefdbg, param, pov, html. May "
+      "be used multiple times for different exports. Use '-' for stdout.\n"
+      "AI-agent tool: '-o model.html' writes one self-contained page that shows the model in 3D for "
+      "a person to turn, measure and inspect in any browser, offline. Every top-level object is a "
+      "part, numbered as --interference-check numbers them and listed with its source line and "
+      "size. Lengths are in model units, taken as mm, with a grid, axes with scale markers, a scale "
+      "bar and a two-click measuring tool. With --interference-check the page also draws where parts "
+      "overlap, in red. It opens at the view a PNG export would show (--camera, $vp*, --viewall, "
+      "--projection, --colorscheme), and offers whatever view the person settles on as a --camera "
+      "option to copy. One pose per page: pick it with -D, not --animate.\n")
     ("O,O", po::value<std::vector<std::string>>(),
       "pass settings value to the file export using the format section/key=value, e.g "
       "export-pdf/paper-size=a3. Use --help-export to list all available settings.")

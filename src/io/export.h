@@ -44,7 +44,8 @@ enum class FileFormat {
   PNG,
   PDF,
   POV,
-  PARAM
+  PARAM,
+  HTML
 };
 
 struct FileFormatInfo {
